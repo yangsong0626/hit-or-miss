@@ -1,5 +1,5 @@
 {
-"generated": "2026-11-23",
+"generated": "2026-12-01",
 "items": [
 {
 "d": "",
@@ -146,6 +146,24 @@
 "nct": "NCT07142356",
 "ph": "2",
 "id": "g262a6c112"
+},
+{
+"d": "",
+"u": "https://www.globenewswire.com/news-release/2026/11/30/3411811/0/en/phathom-pharmaceuticals-announces-positive-phase-2-topline-results-showing-voquezna-vonoprazan-met-both-primary-and-key-secondary-endpoints-in-adults-with-eosinophilic-esophagitis-.html",
+"s": "GlobeNewswire",
+"t": "Phathom Pharmaceuticals Announces Positive Phase 2 Topline Results Showing VOQUEZNA® (vonoprazan) Met Both Primary and Key Secondary Endpoints in Adults with Eosinophilic Esophagitis (EoE)",
+"lang": "en",
+"when": "2027",
+"start": "2027-01-01",
+"end": "2027-12-31",
+"snip": "Phathom plans to present the results of this study at a scientific congress in 2027.",
+"drug": "Vonoprazan",
+"co": "Phathom",
+"tg": [],
+"ta": "免疫 / 炎症",
+"nct": "NCT06851559",
+"ph": "2",
+"id": "gce4024005"
 },
 {
 "d": "2026-11-19",

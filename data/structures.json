@@ -792,6 +792,7 @@
 "ik": "KDGFLJKFZUIJMX-UHFFFAOYSA-N",
 "mw": 482.6,
 "al": [
+"ch5424802ro5424802",
 "ro5424802alecensa"
 ],
 "d": "2026-11-06"
@@ -2879,6 +2880,7 @@
 "mw": 560.6,
 "al": [
 "ro7102122rozlytrek",
+"rozlytrekrxdx101",
 "rxdx101"
 ],
 "d": "2026-11-06"
@@ -6208,7 +6210,9 @@
 "smi": "CCCS(=O)(=O)NC1=C(C(=C(C=C1)F)C(=O)C2=CNC3=C2C=C(C=N3)C4=CC=C(C=C4)Cl)F",
 "ik": "GPXBXXGIAQBQNI-UHFFFAOYSA-N",
 "mw": 489.9,
-"al": [],
+"al": [
+"zelboraf"
+],
 "d": "2026-11-09"
 },
 "nyx458": {
@@ -9017,7 +9021,10 @@
 "smi": "CC1=C[C@@H](CN2C1=C(C3=C(N=CN=C32)N)C4=CC5=CC=CC=C5N=C4)NC(=O)C=C",
 "ik": "MKCYPWYURWOKST-INIZCTEOSA-N",
 "mw": 396.4,
-"al": [],
+"al": [
+"cln081",
+"zipalertinib"
+],
 "d": "2026-11-09"
 },
 "cagrisema": {
@@ -24122,7 +24129,9 @@
 "smi": "CC1=CC(=NN1)NC2=NC(=NC(=C2)C)C3CCC(CC3)(C(=O)N[C@@H](C)C4=CN=C(C=C4)N5C=C(C=N5)F)OC",
 "ik": "GBLBJPZSROAGMF-SIYOEGHHSA-N",
 "mw": 533.6,
-"al": [],
+"al": [
+"gavreto"
+],
 "d": "2026-11-19"
 },
 "bhs10561": {
@@ -24510,6 +24519,144 @@
 "endocrine": {
 "n": "Endocrine",
 "miss": "2026-11-23"
+},
+"ulotaront": {
+"n": "Ulotaront",
+"cid": 89532783,
+"smi": "CNC[C@H]1C2=C(CCO1)C=CS2",
+"ik": "ABDDQTDRAHXHOC-QMMMGPOBSA-N",
+"mw": 183.3,
+"al": [
+"sep363856"
+],
+"d": "2026-12-01"
+},
+"alogabat": {
+"n": "Alogabat",
+"cid": 134588268,
+"smi": "CC1=NC=C(C=C1)C2=NOC(=C2COC3=NN=C(C=C3)C(=O)NC4CCOCC4)C",
+"ik": "ACZCJTHHWMBFKC-UHFFFAOYSA-N",
+"mw": 409.4,
+"al": [],
+"d": "2026-12-01"
+},
+"inhaledcorticposteroids": {
+"n": "Inhaled corticposteroids",
+"miss": "2026-12-01"
+},
+"secondasthmacontrollermedication": {
+"n": "Second Asthma Controller Medication",
+"miss": "2026-12-01"
+},
+"nacubactam": {
+"n": "nacubactam",
+"cid": 73386748,
+"smi": "C1C[C@H](N2C[C@@H]1N(C2=O)OS(=O)(=O)O)C(=O)NOCCN",
+"ik": "RSBPYSTVZQAADE-RQJHMYQMSA-N",
+"mw": 324.3,
+"al": [],
+"d": "2026-12-01"
+},
+"laroprovstat": {
+"n": "laroprovstat",
+"cid": 154653847,
+"smi": "C1C[C@@H](C[C@H]1NC2=NC=C(C=C2)N3C=CC=CC3=O)NC4=NC=C(C=N4)OC(F)F",
+"ik": "NCHUWRLOTSAFFN-KBPBESRZSA-N",
+"mw": 414.4,
+"al": [],
+"d": "2026-12-01"
+},
+"rosuvastatin1": {
+"n": "rosuvastatin 1",
+"miss": "2026-12-01"
+},
+"rosuvastatin2": {
+"n": "rosuvastatin 2",
+"miss": "2026-12-01"
+},
+"rosuvastatin3": {
+"n": "rosuvastatin 3",
+"miss": "2026-12-01"
+},
+"rosuvastatin4": {
+"n": "rosuvastatin 4",
+"miss": "2026-12-01"
+},
+"voclosporin": {
+"n": "Voclosporin",
+"cid": 6918486,
+"smi": "CC[C@H]1C(=O)N(CC(=O)N([C@H](C(=O)N[C@H](C(=O)N([C@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N1)[C@@H]([C@H](C)C/C=C/C=C)O)C)C(C)C)C)CC(C)C)C)CC(C)C)C)C)C)CC(C)C)C)C(C)C)CC(C)C)C)C",
+"ik": "BICRTLVBTLFLRD-PTWUADNWSA-N",
+"mw": 1214.6,
+"al": [],
+"d": "2026-12-01"
+},
+"jtt654": {
+"n": "JTT-654",
+"cid": 15947669,
+"smi": "C1CN(C[C@@H]1C2=CC=CC=C2C(F)(F)F)C(=O)C3=C(N(N=C3)C4CCN(CC4)C(=O)C5(CC5)CO)C6CC6",
+"ik": "MOKCRXJQTZJQLM-LJQANCHMSA-N",
+"mw": 530.6,
+"al": [],
+"d": "2026-12-01"
+},
+"hormonereplacement": {
+"n": "Hormone Replacement",
+"miss": "2026-12-01"
+},
+"jtt251": {
+"n": "JTT-251",
+"cid": 78210288,
+"smi": "CC(C)(CCOC1=CC(=C2C3=CC=CC=C3[C@@](C2=C1)(C(F)(F)F)O)C4=CN(N=C4)C(C)(C)C(=O)N)O",
+"ik": "KNPYQCPWTWANOG-RUZDIDTESA-N",
+"mw": 503.5,
+"al": [],
+"d": "2026-12-01"
+},
+"ompenaclid": {
+"n": "Ompenaclid",
+"cid": 67701,
+"smi": "C(CN=C(N)N)C(=O)O",
+"ik": "KMXXSJLYVJEBHI-UHFFFAOYSA-N",
+"mw": 131.1,
+"al": [
+"rgx20201"
+],
+"d": "2026-12-01"
+},
+"conventional": {
+"n": "Conventional",
+"miss": "2026-12-01"
+},
+"sal0139": {
+"n": "SAL0139",
+"miss": "2026-12-01",
+"syn": 1
+},
+"vx433": {
+"n": "VX-433",
+"miss": "2026-12-01",
+"syn": 1
+},
+"sep204": {
+"n": "SEP-204",
+"miss": "2026-12-01",
+"syn": 1
+},
+"incb215543": {
+"n": "INCB215543",
+"miss": "2026-12-01",
+"syn": 1
+},
+"lae002": {
+"n": "LAE002",
+"miss": "2026-12-01",
+"syn": 1
+},
+"sgt610": {
+"n": "SGT-610",
+"miss": "2026-12-01",
+"syn": 1
 }
 }
 }

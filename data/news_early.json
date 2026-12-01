@@ -1,6 +1,100 @@
 {
-"generated": "2026-11-23",
+"generated": "2026-12-01",
 "items": [
+{
+"d": "2026-11-30",
+"t": "Legend doses first patient with its second in vivo CAR-T, targeting BCMA",
+"s": "AllSci",
+"u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSWRTbEdTOXRUS2RvZUpVZWxFNlJ1MzRVQ0pia0dFZnBtN2tod1l2cER6RE13blpiMG5aTU1iaHI4Z1JKR2Y4c3U3QnZaNU5sWjljdXB4Z2ZhNEhLNXZaNVQ4RGFSYzh4dWZGTElRVGdrSDdWYWpNU29SaFpXcG1FQTNoSG1fekRi?oc=5",
+"lang": "en",
+"type": "首例给药",
+"drug": "",
+"co": "Legend",
+"tg": [
+"BCMA"
+],
+"mod": "",
+"ta": "",
+"tier": "media",
+"id": "ec8aaad777"
+},
+{
+"d": "2026-11-30",
+"t": "U.S. FDA Clears IND for Everest Medicines’ In Vivo CAR-T EVM18003",
+"s": "TipRanks",
+"u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUmF3RTRoTVpKRzB0bjJOektMOU5SNFRIWE42UkJYXzdpMHpGTHhDNnNjWFFENHdmYkNhcHJVS3dBTGZ3cEc4TzUyM0FGbDk5UENkUy1lOWU3d2Z3aFVCNGdtSllrSWVIbDQ3d1RXdUFlejdxY0k1eXdJWFFEMDhGYVhlVFJxT2FvU2QyZTRkbjZaZGpSdnZQVHo4emJSN2xRb1JWNnRUTnJ0eUUweHl1LWtRTHhZdw?oc=5",
+"lang": "en",
+"type": "IND",
+"drug": "EVM18003",
+"co": "",
+"tg": [],
+"mod": "",
+"ta": "",
+"tier": "media",
+"id": "efc9574d27"
+},
+{
+"d": "2026-11-30",
+"t": "和誉医药有限责任公司（02256.HK）ABSK043联合戈来雷塞II期临床研究完成剂量扩展阶段首例患者给药-证券之星",
+"s": "证券之星",
+"u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VaDd2MFBGZnpTNjJPS05tNVpRaGdqOG1XZEhMeWVtVXJxaDE0SXd5dEt3UnppbmRxVjRTc3JhZDhFSXJsN3FoSFFHVnNiQ2dibEhUc1d2cWNuZjZpV1E?oc=5",
+"lang": "zh",
+"type": "首例给药",
+"drug": "ABSK043",
+"co": "",
+"tg": [],
+"mod": "",
+"ta": "",
+"tier": "media",
+"id": "ef92838ef4"
+},
+{
+"d": "2026-11-27",
+"t": "OPGx-RDH12 enters clinic with first patient dosed in RDH12-LCA | Eye Care Network - Modern Retina",
+"s": "Ophthalmology Times",
+"u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQVZFcVN0Y2hDS0VTQjdUTVhndFRJY3hLNlVlOTRYMFRNOXJBODZHYV9oNEJhb25nT1djblBCSHFTTkRxbUs5STItR3QtMHNwcWlCcDh2NUhPUlNuOW9qYUp6LVRiYjQwR1RvekJDSC1UNFdOM3N1bncxSGk0TkcySkFXU0ZDWlhzU1NVUnkxQ2JPODFKenViRlFZc2pVYVJLclRDSQ?oc=5",
+"lang": "en",
+"type": "首例给药",
+"drug": "OPGx-RDH12",
+"co": "Opus Genetics",
+"tg": [],
+"mod": "基因治疗 / 基因编辑",
+"ta": "眼科",
+"tier": "media",
+"id": "e125e88374"
+},
+{
+"d": "2026-11-26",
+"t": "Faron Announces First Patient Dosed in Phase 2b BEXERA Trial of Bexmarilimab in Treatment-Naïve HR-MDS",
+"s": "Yahoo! Finance Canada",
+"u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbFlXRGRmM28zbHFnUF9YNFh0MUY1WG9zVkdvM0ZXbHJpaGdmYmk2T3JyTFBmMEluOWg5Q3VHOFRFb0FwYlV1SGxyd0FOekZjYVctZWVmR3lvTEJzaUFuRlA0b295OGlUSzNXN1VkZlVZTTBIZjIyRlliZ3p6OTlrOGdYcGFSaEtheXY3WQ?oc=5",
+"lang": "en",
+"type": "首例给药",
+"drug": "Bexmarilimab",
+"co": "Faron",
+"tg": [
+"BCL-2"
+],
+"mod": "单抗",
+"ta": "肿瘤",
+"tier": "media",
+"id": "e58a4e32e3"
+},
+{
+"d": "2026-11-24",
+"t": "Mighty Therapeutics Announces First Participant Dosed in Pediatric Pharmacokinetic Study of Elamipretide in Barth Syndrome",
+"s": "PR Newswire",
+"u": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPSlRGa1YzM0lNTG9tcTNyNnM4NGk4QlJPYm9YeEFCYjZ3QWRudnFhbmgteWVZWWV2UkJPUWkxa3VNYXBtVG9MRGkyV1RoR053ZWlLMVJTRHJZQzQ0Tmg1UnoxS3pfQnZXRmdJQ0JrQ0F4TDBfYjdkRHgzTGxvdkhaYl9GVlpYeHFCMVAtcVNZM2Jyb3dhR3QxSGUyVFRYWU9uVl95U2hsRGlNMTdkREZDSVR6Mk9POWpIWkRlVTRQcm9kUElIRi1lWjJvT2tmWHE3WThSSm0yVlpJOG5OOGpySzBzODZablkyMnd4TVd5NXNHVjFxZWtpTWxnMmdnall0MkpBQmV4bWZMUQ?oc=5",
+"lang": "en",
+"type": "首例给药",
+"drug": "Elamipretide",
+"co": "Stealth",
+"tg": [],
+"mod": "多肽 / 蛋白激素",
+"ta": "其他",
+"tier": "pr",
+"id": "eb7637be70"
+},
 {
 "d": "2026-11-22",
 "t": "Huaixiang Hao: PT0253 KRAS G12D Degrader Preclinical and Clinical Data Featured at ENA 2026",
@@ -915,6 +1009,53 @@
 "ta": "肿瘤",
 "tier": "media",
 "id": "e1a0ce87fb"
+},
+{
+"d": "",
+"t": "Apollo Therapeutics Announces Publication in npj Vaccines Demonstrating Broad, Cross-Reactive Anti-Rhinovirus Immunity with APL-10456",
+"s": "GlobeNewswire",
+"u": "https://www.globenewswire.com/news-release/2026/11/30/3411952/0/en/apollo-therapeutics-announces-publication-in-npj-vaccines-demonstrating-broad-cross-reactive-anti-rhinovirus-immunity-with-apl-10456.html",
+"lang": "en",
+"type": "临床前数据",
+"drug": "APL-10456",
+"co": "Apollo",
+"tg": [],
+"mod": "",
+"ta": "免疫 / 炎症",
+"tier": "pr",
+"id": "e371d9e84c"
+},
+{
+"d": "",
+"t": "Legend Biotech Announces First Patient Dosed in Investigator-Initiated Trial of LB2505, an Investigational BCMA-Targeted In Vivo CAR-T Therapy",
+"s": "GlobeNewswire",
+"u": "https://www.globenewswire.com/news-release/2026/11/30/3411877/0/en/legend-biotech-announces-first-patient-dosed-in-investigator-initiated-trial-of-lb2505-an-investigational-bcma-targeted-in-vivo-car-t-therapy.html",
+"lang": "en",
+"type": "首例给药",
+"drug": "LB2505",
+"co": "Legend",
+"tg": [
+"BCMA"
+],
+"mod": "",
+"ta": "肿瘤",
+"tier": "pr",
+"id": "eeac6301b7"
+},
+{
+"d": "",
+"t": "Propanc Biopharma Advances PPC-001 Toward Phase 1b First-In-Human Study and Reports Fiscal Q1 2027 Results",
+"s": "GlobeNewswire",
+"u": "https://www.globenewswire.com/news-release/2026/11/30/3411919/0/en/propanc-biopharma-advances-ppc-001-toward-phase-1b-first-in-human-study-and-reports-fiscal-q1-2027-results.html",
+"lang": "en",
+"type": "首次人体",
+"drug": "PPC-001",
+"co": "",
+"tg": [],
+"mod": "",
+"ta": "",
+"tier": "pr",
+"id": "e070028819"
 }
 ]
 }
