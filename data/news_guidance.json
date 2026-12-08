@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-01",
+"generated": "2026-12-08",
 "items": [
 {
 "d": "",
@@ -166,6 +166,24 @@
 "id": "gce4024005"
 },
 {
+"d": "2026-12-03",
+"u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxORlNlRjRsS3Y2eFJ2dnR6Y0RDdENhUEJGRjl4aVQ2SFpDVV9VU0VTTkQ5TXdvbDFGV0tiZGViZFZwVlJHSUNxSFJ4SndBdzdlQzNXNWJFYXo5TlhTd3NndU9sMnlqd19faUZjNDJPS1hZQjhjSFF6NE5nOW9hR0VyUkQzUjN4UEZrQkhfSWk3WFU2UTBIT1YxV2dGSlZudkI3Q3g1U3UtOFV3b0lENHZTNXh3NmdzRUVNdElrWmxGdTctRVF5ZTV3al85cGFkZE9zR3plUGg1LVU4SUlIVkww?oc=5",
+"s": "TradingView",
+"t": "Zura Bio Updates Pipeline: SSc Data Expected in H1 2027, PMR Trial Planned by Year-End",
+"lang": "en",
+"when": "2027 H1",
+"start": "2027-01-01",
+"end": "2027-06-30",
+"snip": "Zura Bio Updates Pipeline: SSc Data Expected in H1 2027, PMR Trial Planned by Year-End",
+"drug": "",
+"co": "Zura Bio",
+"tg": [],
+"ta": "",
+"nct": null,
+"ph": "",
+"id": "gbd5cd9b0f"
+},
+{
 "d": "2026-11-19",
 "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPTk9mWlNFRE0xS3IzbS0zcW42X243YTRZeXJxcnY2cUxaeFBnLTZiSjdTRG85WkJqc1RqdlBWckpDdkVsY3lxbXVEX3lYTGxmWnBKTkZqMm1QQU15eEFUbEMwQ1lSbFRUSmVGVG1KbThmekUwLXBJMUJOUDBCbE1xRGFEVUtvUk1iNE91UTRST3FnNXN0VmJTUlRsV1lETGVzaHV5NGU2RXlWa29Vam5NMlNWUlFZbkpoZlF1WWQ1TXplY0pYWTM5M2tEdUdKM1kxYkRNUEFHRnNINnJUUXc?oc=5",
 "s": "Kalkine",
@@ -182,6 +200,24 @@
 "nct": null,
 "ph": "2/3",
 "id": "g366d38447"
+},
+{
+"d": "2026-12-02",
+"u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUzJUZ0dweHNBMGpZbVM1d1hId0xLWDZKS2FRenpHTkl3Nnc3eS1aMWRXZjlsWnplV1VMM2tNOEVNSWR3T2FQeFVhR3o4bG9vTXprbTFKaTNJY3E3akN5SS1hRzhEbXNKLVh3eUcyeFBES3ZONWFRV3dJZUlwYmhVRnBJUk1uZ3lmY0NTT2R1UmhtdkVxVHBwaExBTVNfV3Rw?oc=5",
+"s": "Yahoo Finance",
+"t": "Enlivex Completes Enrollment in Phase IIb Trial of Allocetra™ in Knee Osteoarthritis; 6-Month Topline Data Expected by End of Q2 2027",
+"lang": "en",
+"when": "2027 Q2",
+"start": "2027-04-01",
+"end": "2027-06-30",
+"snip": "6-Month Topline Data Expected by End of Q2 2027",
+"drug": "Allocetra",
+"co": "Enlivex",
+"tg": [],
+"ta": "免疫 / 炎症",
+"nct": "NCT07580716",
+"ph": "2",
+"id": "g16bba601b"
 },
 {
 "d": "2026-11-19",

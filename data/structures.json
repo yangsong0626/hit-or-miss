@@ -3253,7 +3253,11 @@
 "smi": "[2H][C@](C)(C1=C(C(=CC(=C1)F)Cl)COC2=CC=CC3=C(C=C(N=C32)C)C4=NC=NN4C)NC(=O)COC(F)F",
 "ik": "ZTCLCSCHTACERP-WTDRUJNCSA-N",
 "mw": 534.9,
-"al": [],
+"al": [
+"pha022121",
+"pha121",
+"phvs416"
+],
 "d": "2026-11-06"
 },
 "brepocitinibpoqd": {
@@ -5617,6 +5621,7 @@
 "ik": "UVBQMXOKKDCBJN-MUUNZHRXSA-N",
 "mw": 524.5,
 "al": [
+"inluriyo",
 "ly3484356"
 ],
 "d": "2026-11-09"
@@ -5769,7 +5774,8 @@
 "mw": 421.5,
 "al": [
 "cohort1",
-"cohort2"
+"cohort2",
+"givinostatitf2357"
 ],
 "d": "2026-11-09"
 },
@@ -6878,6 +6884,7 @@
 "ik": "VWMJHAFYPMOMGF-ZCFIWIBFSA-N",
 "mw": 506.3,
 "al": [
+"day101ojemda",
 "ojemda"
 ],
 "d": "2026-11-09"
@@ -7902,7 +7909,9 @@
 "smi": "C1CN(P(=O)(OC1)NCCCl)CCCl",
 "ik": "HOMGKSMUEGBAAB-UHFFFAOYSA-N",
 "mw": 261.1,
-"al": [],
+"al": [
+"ifosfamideforinjection"
+],
 "d": "2026-11-09"
 },
 "anagrelide": {
@@ -24657,6 +24666,265 @@
 "n": "SGT-610",
 "miss": "2026-12-01",
 "syn": 1
+},
+"risovalisib": {
+"n": "Risovalisib",
+"cid": 72550012,
+"smi": "COC(=O)NC1=NC=C(C(=C1)C(F)(F)F)C2=NN3C=C(C=C3C(=N2)N4CCOCC4)CN5CCN(CC5)S(=O)(=O)C",
+"ik": "KTLQDDGRBDLKMN-UHFFFAOYSA-N",
+"mw": 598.6,
+"al": [
+"cyh33"
+],
+"d": "2026-12-08"
+},
+"bupivacainehci05withoutepinephrine": {
+"n": "Bupivacaine HCI 0.5% without epinephrine",
+"miss": "2026-12-08"
+},
+"pudexacianinium": {
+"n": "pudexacianinium",
+"cid": 155929096,
+"smi": "CC1(C(=[N+](C2=C1C3=CC=CC=C3C=C2)CCC(=O)NCCCO[C@@H]4[C@H]([C@@H]5O[C@@H]([C@H]4O[C@@H]6[C@@H]([C@H]([C@@H]([C@H](O6)CO)O[C@@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O[C@@H]8[C@@H]([C@H]([C@@H]([C@H](O8)CO)O[C@@H]9[C@@H]([C@H]([C@@H]([C@H](O9)CO)O[C@@H]1[C@@H]([C@H]([C@@H]([C@H](O1)CO)O[C@@H]1[C@@H]([C@H]([C@H](O5)[C@H](O1)CO)O)O)O)O)O)O)O)O)O)O)O)O)CO)O)/C=C/C1=C(C(=C/C=C/2\\C(C3=C(N2CCC(=O)NCCCO[C@@H]2[C@H]([C@H]4[C@H](O[C@@H]2O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O[C@@H]2[C@H](O[C@H](O4)[C@@H]([C@H]2O)O)CO)CO)CO)CO)CO)CO)CO)O)C=CC2=CC=CC=C23)(C)C)CCC1)OC)C",
+"ik": "YTSRTYDSGUUGAS-ZKNIEEHQSA-O",
+"mw": 3044.0,
+"al": [
+"asp5354"
+],
+"d": "2026-12-08"
+},
+"nitricoxide160ppm": {
+"n": "Nitric Oxide 160 ppm",
+"miss": "2026-12-08"
+},
+"rly4008": {
+"n": "RLY-4008",
+"cid": 155309155,
+"smi": "CC1=NC(=NC=C1)OC2=C(C=C(C=C2)C3=C(N(C4=NC=NC(=C34)N)C)C5=CC=C(C=C5)NC(=O)C(=C)C)F",
+"ik": "XOQVZSSDIQQUGO-UHFFFAOYSA-N",
+"mw": 509.5,
+"al": [],
+"d": "2026-12-08"
+},
+"bli5100": {
+"n": "BLI5100",
+"cid": 23582846,
+"smi": "CC1=NC2=C(N1)C=C(C=C2O[C@H]3CCOC4=C3C(=CC(=C4)F)F)C(=O)N(C)C",
+"ik": "CLIQCDHNPDMGSL-HNNXBMFYSA-N",
+"mw": 387.4,
+"al": [],
+"d": "2026-12-08"
+},
+"ng101": {
+"n": "NG101",
+"cid": 26388,
+"smi": "CS(=O)(=O)C1=CC2=C(C=C1)SC3=CC=CC=C3N2CCCN4CCC(CC4)C(=O)N",
+"ik": "BQDBKDMTIJBJLA-UHFFFAOYSA-N",
+"mw": 445.6,
+"al": [
+"metopimazinemesylate"
+],
+"d": "2026-12-08"
+},
+"etrumadenant": {
+"n": "Etrumadenant",
+"cid": 135242184,
+"smi": "CC1=C(C=CC=C1C2=CC(=NC(=N2)N)C3=CN(N=N3)CC4=NC(=CC=C4)C(C)(C)O)C#N",
+"ik": "BUXIAWLTBSXYSW-UHFFFAOYSA-N",
+"mw": 426.5,
+"al": [
+"ab928"
+],
+"d": "2026-12-08"
+},
+"ab680": {
+"n": "AB680",
+"cid": 130205852,
+"smi": "C[C@@H](C1=CC=CC=C1F)NC2=CC(=NC3=C2C=NN3[C@H]4[C@@H]([C@@H]([C@H](O4)COP(=O)(CP(=O)(O)O)O)O)O)Cl",
+"ik": "MFYLCAMJNGIULC-KCVUFLITSA-N",
+"mw": 580.8,
+"al": [],
+"d": "2026-12-08"
+},
+"immune": {
+"n": "Immune",
+"miss": "2026-12-08"
+},
+"apg157": {
+"n": "APG-157",
+"miss": "2026-12-08",
+"syn": 1
+},
+"shj002": {
+"n": "SHJ002",
+"miss": "2026-12-08",
+"syn": 1
+},
+"atropine": {
+"n": "Atropine",
+"cid": 174174,
+"smi": "CN1[C@@H]2CC[C@H]1CC(C2)OC(=O)C(CO)C3=CC=CC=C3",
+"ik": "RKUNBYITZUJHSG-PJPHBNEVSA-N",
+"mw": 289.4,
+"al": [],
+"d": "2026-12-08"
+},
+"lb102": {
+"n": "LB-102",
+"cid": 134542980,
+"smi": "CCN1CCCC1CNC(=O)C2=CC(=C(C=C2OC)NC)S(=O)(=O)CC",
+"ik": "NXKXZXNNWRYXRE-UHFFFAOYSA-N",
+"mw": 383.5,
+"al": [],
+"d": "2026-12-08"
+},
+"sibuprofen": {
+"n": "S-Ibuprofen",
+"cid": 39912,
+"smi": "C[C@@H](C1=CC=C(C=C1)CC(C)C)C(=O)O",
+"ik": "HEFNNWSXXWATRW-JTQLQIEISA-N",
+"mw": 206.3,
+"al": [],
+"d": "2026-12-08"
+},
+"veverimer": {
+"n": "Veverimer",
+"miss": "2026-12-08"
+},
+"roxadustat": {
+"n": "Roxadustat",
+"cid": 11256664,
+"smi": "CC1=C2C=C(C=CC2=C(C(=N1)C(=O)NCC(=O)O)O)OC3=CC=CC=C3",
+"ik": "YOZBGTLTNGAVFU-UHFFFAOYSA-N",
+"mw": 352.3,
+"al": [
+"asp1517",
+"evrenzo",
+"fg4592"
+],
+"d": "2026-12-08"
+},
+"angiotensinii": {
+"n": "Angiotensin II",
+"cid": 172198,
+"smi": "CC[C@H](C)[C@@H](C(=O)N[C@@H](CC1=CN=CN1)C(=O)N2CCC[C@H]2C(=O)N[C@@H](CC3=CC=CC=C3)C(=O)O)NC(=O)[C@H](CC4=CC=C(C=C4)O)NC(=O)[C@H](C(C)C)NC(=O)[C@H](CCCN=C(N)N)NC(=O)[C@H](CC(=O)O)N",
+"ik": "CZGUSIXMZVURDU-JZXHSEFVSA-N",
+"mw": 1046.2,
+"al": [],
+"d": "2026-12-08"
+},
+"nabilone": {
+"n": "Nabilone",
+"cid": 5284592,
+"smi": "CCCCCCC(C)(C)C1=CC(=C2[C@@H]3CC(=O)CC[C@H]3C(OC2=C1)(C)C)O",
+"ik": "GECBBEABIDMGGL-RTBURBONSA-N",
+"mw": 372.5,
+"al": [],
+"d": "2026-12-08"
+},
+"clodronate": {
+"n": "Clodronate",
+"cid": 25419,
+"smi": "C(P(=O)(O)O)(P(=O)(O)O)(Cl)Cl",
+"ik": "ACSIXWWBWUQEHA-UHFFFAOYSA-N",
+"mw": 244.9,
+"al": [],
+"d": "2026-12-08"
+},
+"soctemozolomide": {
+"n": "SOC: Temozolomide",
+"miss": "2026-12-08"
+},
+"tenalisib": {
+"n": "Tenalisib",
+"cid": 86291103,
+"smi": "CC[C@@H](C1=C(C(=O)C2=CC=CC=C2O1)C3=CC(=CC=C3)F)NC4=NC=NC5=C4NC=N5",
+"ik": "HDXDQPRPFRKGKZ-INIZCTEOSA-N",
+"mw": 415.4,
+"al": [
+"rp6530"
+],
+"d": "2026-12-08"
+},
+"delafloxacin": {
+"n": "Delafloxacin",
+"cid": 487101,
+"smi": "C1C(CN1C2=C(C=C3C(=C2Cl)N(C=C(C3=O)C(=O)O)C4=C(C=C(C(=N4)N)F)F)F)O",
+"ik": "DYDCPNMLZGFQTM-UHFFFAOYSA-N",
+"mw": 440.8,
+"al": [],
+"d": "2026-12-08"
+},
+"bms986547": {
+"n": "BMS-986547",
+"miss": "2026-12-08",
+"syn": 1
+},
+"kr25102": {
+"n": "KR25102",
+"miss": "2026-12-08",
+"syn": 1
+},
+"pro235": {
+"n": "PRO-235",
+"miss": "2026-12-08",
+"syn": 1
+},
+"bomedemstat": {
+"n": "Bomedemstat",
+"cid": 122460381,
+"smi": "CN1CCN(CC1)C(=O)[C@H](CCCN[C@@H]2C[C@H]2C3=CC=C(C=C3)F)NC(=O)C4=CC=C(C=C4)N5C=CN=N5",
+"ik": "KQKBMHGOHXOHTD-KKUQBAQOSA-N",
+"mw": 519.6,
+"al": [
+"bomedemstattosylate",
+"img7289",
+"mk3543"
+],
+"d": "2026-12-08"
+},
+"hrs1518": {
+"n": "HRS-1518",
+"miss": "2026-12-08",
+"syn": 1
+},
+"safiglipron": {
+"n": "Safiglipron",
+"cid": 166094939,
+"smi": "C1CO[C@@H]1CN2C3=C(C=CC(=C3)C(=O)O)N=C2CN4CCC(CC4)C5=C6C(=CC=C5)OC[C@@H](O6)C7=C(C=C(C=C7)Cl)F",
+"ik": "YPJSZRLSBAIGIE-PZGXJGMVSA-N",
+"mw": 592.1,
+"al": [
+"kai7535"
+],
+"d": "2026-12-08"
+},
+"direclidine": {
+"n": "Direclidine",
+"cid": 118295270,
+"smi": "CCOC(=O)N1CCC2(C1)CC(C2)N3CCC(CC3)C4=CC=NN4C",
+"ik": "HEJAEKBVOZHTRA-UHFFFAOYSA-N",
+"mw": 346.5,
+"al": [],
+"d": "2026-12-08"
+},
+"bexicaserin": {
+"n": "Bexicaserin",
+"cid": 122662787,
+"smi": "C[C@H]1CN2CCNCC3=C2C1=C(C=C3)C(=O)NCC(F)F",
+"ik": "KGOOOHQKLRUVSF-VIFPVBQESA-N",
+"mw": 295.3,
+"al": [],
+"d": "2026-12-08"
+},
+"bitopertin": {
+"n": "Bitopertin",
+"cid": 24946690,
+"smi": "C[C@@H](C(F)(F)F)OC1=C(C=C(C=C1)S(=O)(=O)C)C(=O)N2CCN(CC2)C3=C(C=C(C=N3)C(F)(F)F)F",
+"ik": "YUUGYIUSCYNSQR-LBPRGKRZSA-N",
+"mw": 543.5,
+"al": [],
+"d": "2026-12-08"
 }
 }
 }
