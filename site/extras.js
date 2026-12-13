@@ -20,11 +20,22 @@ function loadRss(){
   return rssP;
 }
 const nk = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+/* 去掉干预名开头的剂量（「10mg QY201 tablet」→「QY201」），和 scripts/molecules.py 的 strip_dose 同一套规则，改的时候两边一起改 */
+const DOSE_LEAD = /^\s*(?:[\d.,]+\s*(?:[-–~]\s*[\d.,]+\s*)?(?:%|mg|g|µg|μg|ug|mcg|ml|iu|ui|mmol|mbq|gbq|gy|grays?|doses?)(?![a-z])(?:\s*(?:\/|per)\s*(?:kg|day|d|ml|m2|dose|wk|week))*\s*(?:w\/v\s+)?(?:(?:bid|qd|tid|qw|q\dw|of)\s+)?)+/i;
+const FORM_TAIL = /(?:^|\s+)(?:for \d+\s*(?:weeks?|days?|months?)|(?:(?:oral|topical|nasal|ophthalmic|film-coated)\s+)?(?:tablets?|capsules?|ointment|cream|gel|eye drops|spray|injection|lyophilisate|tabletten|tabletter|solution(?:\s+for\s+(?:injection|infusion))?|concentrate\b.*))\s*\.?$/i;
+const DOSE_STOP = /^(?:is|of|per|for|in|as|and|plus|with|soft|oral|dose|bid|qd|units?)\b/i;
+function stripDose(main){
+  const m = main.match(DOSE_LEAD);
+  if (!m) return main;
+  let rest = main.slice(m[0].length).trim(), prev = null;
+  while (rest !== prev){ prev = rest; rest = rest.replace(FORM_TAIL, "").replace(/^[\s.,;]+|[\s.,;]+$/g, ""); }
+  return /^[A-Za-z]/.test(rest) && !DOSE_STOP.test(rest) ? rest : "";
+}
 /* 药名 → 一组键：主名、括号里的英文名或代号 */
 function drugKeys(name){
   const s = String(name || ""), out = new Set();
   const main = s.split(/[(（\[]/)[0];
-  if (!/[一-鿿]/.test(main)) out.add(nk(main));
+  if (!/[一-鿿]/.test(main)) out.add(nk(stripDose(main)));
   (s.match(/[(（]([^)）]+)[)）]/g) || []).forEach(p => p.replace(/[()（）]/g, "").split(/[,;/]/).forEach(z => out.add(nk(z))));
   out.delete(""); return [...out].filter(k => k.length >= 4);
 }
