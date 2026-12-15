@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-08",
+"generated": "2026-12-15",
 "items": [
 {
 "d": "",
@@ -184,6 +184,24 @@
 "id": "gbd5cd9b0f"
 },
 {
+"d": "2026-12-10",
+"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZHJEeVp4YXlZWlkzWlRnRWExM0d1ZzZ1ZlYtSk1La09fMDBQVEc3UTE5MG9iVDhOeVdPZFc0WVZVa1pPZ0d1XzJHRHU3VnFGbnMwWERISDNvb2FwdHBZVUVlM3daV0hwUGNoLWVDQm1rdVBadlhmVEpOLTFwREEtZzhxOHFoZnJYN295QUNReWpQLUQ0VFpsMDk5dG9Bdw?oc=5",
+"s": "Yahoo Finance UK",
+"t": "Newron Pharmaceuticals Anticipates Three Pivotal Phase 3 Data Readouts in 2027 for Evenamide in Treatment-Resistant Schizophrenia",
+"lang": "en",
+"when": "2027",
+"start": "2027-01-01",
+"end": "2027-12-31",
+"snip": "Newron Pharmaceuticals Anticipates Three Pivotal Phase 3 Data Readouts in 2027 for Evenamide in Treatment-Resistant Schizophrenia",
+"drug": "",
+"co": "Newron",
+"tg": [],
+"ta": "神经 / 精神 / 疼痛",
+"nct": null,
+"ph": "3",
+"id": "ga7ffa75b9"
+},
+{
 "d": "2026-11-19",
 "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPTk9mWlNFRE0xS3IzbS0zcW42X243YTRZeXJxcnY2cUxaeFBnLTZiSjdTRG85WkJqc1RqdlBWckpDdkVsY3lxbXVEX3lYTGxmWnBKTkZqMm1QQU15eEFUbEMwQ1lSbFRUSmVGVG1KbThmekUwLXBJMUJOUDBCbE1xRGFEVUtvUk1iNE91UTRST3FnNXN0VmJTUlRsV1lETGVzaHV5NGU2RXlWa29Vam5NMlNWUlFZbkpoZlF1WWQ1TXplY0pYWTM5M2tEdUdKM1kxYkRNUEFHRnNINnJUUXc?oc=5",
 "s": "Kalkine",
@@ -218,6 +236,24 @@
 "nct": "NCT07580716",
 "ph": "2",
 "id": "g16bba601b"
+},
+{
+"d": "2026-12-08",
+"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQV0lxMk5UUUdac2p0MEt2UmVwOXdTX0F1QjdaYU9DTFJsNWNWZzZEbmgwMW1md3loZVlidUNSVXR3V0pKMFl1YTlnRG83Vno1cy1JbFpYcVR4VVFfUm9lb1ZmZnFkMHdIcUNUVVFDMTZwdjlUWm1BR3Vxd0R5SUZGdVRsV1I4TElHTDM2a3dzN1hSRHI3S2xKcmtGSEM5bTRSc1ZuRVRuVEQ4eTUxSWYwZUMtYWF5Y285U2c?oc=5",
+"s": "Nasdaq",
+"t": "Alebund Expects Q2 2027 Data Readout After Completing Enrollment In Global Phase 2b AP306 Trial",
+"lang": "en",
+"when": "2027 Q2",
+"start": "2027-04-01",
+"end": "2027-06-30",
+"snip": "Alebund Expects Q2 2027 Data Readout After Completing Enrollment In Global Phase 2b AP306 Trial",
+"drug": "AP306",
+"co": "",
+"tg": [],
+"ta": "",
+"nct": null,
+"ph": "2",
+"id": "g68ddb4b7c"
 },
 {
 "d": "2026-11-19",
@@ -308,6 +344,24 @@
 "nct": null,
 "ph": "",
 "id": "gcca972880"
+},
+{
+"d": "2026-12-10",
+"u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWU9XRW5NWmJfd0dMcnVTbWRra3cwSXJmQzhxNlZNSXpYRXM2dnpQd194bDZVVmVHSTVUeFlfMXBjVmRVOTVFTGVNUnBwQkY5eElQdHhiV1l4aXV1RUNRYjZIOU10eHpFNUxLd0pWRmplaWlMUV9ucUdYVVhkRHJqRHVITTdZQ3BHVUdiYkVmdDBoUQ?oc=5",
+"s": "Pluang",
+"t": "Tectonic doses first patient in TX2100 Phase 1b HHT trial; interim results are expected by year-end 2027.",
+"lang": "en",
+"when": "2027 年底",
+"start": "2027-09-01",
+"end": "2027-12-31",
+"snip": "interim results are expected by year-end 2027.",
+"drug": "TX2100",
+"co": "",
+"tg": [],
+"ta": "",
+"nct": null,
+"ph": "1",
+"id": "gf4a67e0ff"
 }
 ]
 }

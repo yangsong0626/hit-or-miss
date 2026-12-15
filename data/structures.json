@@ -3236,7 +3236,9 @@
 "smi": "CC1=CC(=C(C(=C1)C)N=C2C=C3C4=CC(=C(C=C4CCN3C(=O)N2CCNC(=O)N)OC)OC)C",
 "ik": "CSOBIBXVIYAXFM-UHFFFAOYSA-N",
 "mw": 477.6,
-"al": [],
+"al": [
+"ohtuvayre"
+],
 "d": "2026-11-06"
 },
 "glycopyrrolate2125mcg": {
@@ -7807,7 +7809,9 @@
 "smi": "CC1=CC(=C(C=C1)F)[C@H]2[C@H](CC3=C(N2)NC(=O)N(C3=O)C4CCOCC4)F",
 "ik": "NPPSFOUMKWFJKX-HOTGVXAUSA-N",
 "mw": 377.4,
-"al": [],
+"al": [
+"myk224"
+],
 "d": "2026-11-09"
 },
 "ceralasertib": {
@@ -11796,6 +11800,7 @@
 "ik": "HKHCSWPSUSWGLI-CABCVRRESA-N",
 "mw": 209.3,
 "al": [
+"centanafadinexr",
 "eb1020"
 ],
 "d": "2026-11-18"
@@ -15597,7 +15602,9 @@
 "smi": "C1CCN(CC1)C2=CN=C(C(=N2)NC3=CC=C(C=C3)C4CCN(CC4)C[C@@H]5CCN(C5)C6=CC7=C(C=C6)C(=O)N(C7=O)C8CCC(=O)NC8=O)C(=O)N",
 "ik": "XLWJWCMQMBVNSG-ACXKHFGCSA-N",
 "mw": 719.8,
-"al": [],
+"al": [
+"zelebrudomide"
+],
 "d": "2026-11-18"
 },
 "jyp0035experimentaldrugtreatment": {
@@ -24925,6 +24932,212 @@
 "mw": 543.5,
 "al": [],
 "d": "2026-12-08"
+},
+"ampreloxetine": {
+"n": "Ampreloxetine",
+"cid": 46189893,
+"smi": "C1CNCCC1C2=CC=CC=C2COC3=C(C=C(C=C3F)F)F",
+"ik": "TZIALEBTHQWNAO-UHFFFAOYSA-N",
+"mw": 321.3,
+"al": [
+"td9855"
+],
+"d": "2026-12-15"
+},
+"dersimelagon": {
+"n": "Dersimelagon",
+"cid": 126736894,
+"smi": "COC[C@H]1CN(C[C@@H]1C2=C(C=C(C=C2)C(F)(F)F)N3CCC(CC3)C(=O)O)C(=O)[C@@]4(CN(C[C@H]4C5=CC=C(C=C5)OC)C6CCCC6)F",
+"ik": "MUNWOYRHJPWQNE-GMFUQMJFSA-N",
+"mw": 675.8,
+"al": [],
+"d": "2026-12-15"
+},
+"copperhistidine": {
+"n": "Copper Histidine",
+"cid": 3081579,
+"smi": "C1=C(NC=N1)C[C@H](C(=O)[O-])N.[Cu+2]",
+"ik": "RNHVHXAWESRSDJ-NUBCRITNSA-M",
+"mw": 217.7,
+"al": [],
+"d": "2026-12-15"
+},
+"zemaira": {
+"n": "Zemaira",
+"miss": "2026-12-15"
+},
+"ea2353": {
+"n": "EA-2353",
+"miss": "2026-12-15",
+"syn": 1
+},
+"cct102": {
+"n": "CCT-102",
+"miss": "2026-12-15",
+"syn": 1
+},
+"cabotegravirla": {
+"n": "Cabotegravir LA",
+"miss": "2026-12-15"
+},
+"rilpivirinela": {
+"n": "Rilpivirine LA",
+"miss": "2026-12-15"
+},
+"cariprazineflexible": {
+"n": "Cariprazine Flexible",
+"miss": "2026-12-15"
+},
+"opn375": {
+"n": "OPN-375",
+"cid": 5311101,
+"smi": "C[C@@H]1C[C@H]2[C@@H]3C[C@@H](C4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)SCF)O)C)O)F)C)F",
+"ik": "MGNNYOODZCAHBA-GQKYHHCASA-N",
+"mw": 444.5,
+"al": [],
+"d": "2026-12-15"
+},
+"brivaracetam": {
+"n": "Brivaracetam",
+"cid": 9837243,
+"smi": "CCC[C@@H]1CC(=O)N(C1)[C@@H](CC)C(=O)N",
+"ik": "MSYKRHVOOPPJKU-BDAKNGLRSA-N",
+"mw": 212.3,
+"al": [],
+"d": "2026-12-15"
+},
+"alxn1840": {
+"n": "ALXN1840",
+"cid": 18442052,
+"smi": "C[N+](C)(C)CCO.C[N+](C)(C)CCO.[SH-].[SH-].S=[Mo]=S",
+"ik": "FSWNJZRQQVVVJT-UHFFFAOYSA-L",
+"mw": 434.6,
+"al": [
+"bischolinetetrathiomolybdate",
+"formerlynamedwtx101",
+"formerlywtx101",
+"tiomolibdatecholine",
+"tiomolibdicacid"
+],
+"d": "2026-12-15"
+},
+"jte051": {
+"n": "JTE-051",
+"cid": 135980528,
+"smi": "C[C@@H](C(=O)N(C)C1=CC2=C(C=C1)C=C(N2)C3=NNC4=C3CCC(C4)(C)C)N5CCOCC5",
+"ik": "ZZZXGCPVQQOASC-INIZCTEOSA-N",
+"mw": 435.6,
+"al": [],
+"d": "2026-12-15"
+},
+"jlp2302": {
+"n": "JLP-2302",
+"miss": "2026-12-15",
+"syn": 1
+},
+"san2465": {
+"n": "SAN2465",
+"miss": "2026-12-15",
+"syn": 1
+},
+"approvedanticoagulant": {
+"n": "Approved anticoagulant",
+"miss": "2026-12-15"
+},
+"nicotinetts": {
+"n": "Nicotine TTS",
+"miss": "2026-12-15"
+},
+"pf08653028": {
+"n": "PF-08653028",
+"miss": "2026-12-15",
+"syn": 1
+},
+"ter4480": {
+"n": "TER-4480",
+"miss": "2026-12-15",
+"syn": 1
+},
+"186rnl": {
+"n": "186RNL",
+"miss": "2026-12-15"
+},
+"ans05": {
+"n": "ANS05",
+"miss": "2026-12-15",
+"syn": 1
+},
+"isupartob": {
+"n": "Isupartob",
+"miss": "2026-12-15"
+},
+"rls14961": {
+"n": "RLS-1496 1%",
+"miss": "2026-12-15"
+},
+"clostridiumbutyricumdrops": {
+"n": "Clostridium Butyricum Drops",
+"miss": "2026-12-15"
+},
+"usmarapride": {
+"n": "Usmarapride",
+"cid": 71508291,
+"smi": "CC(C)N1C2=CC=CC=C2C(=N1)C3=NN=C(O3)C4CCN(CC4)CCCOC",
+"ik": "DWTFBJGTRBMHPG-UHFFFAOYSA-N",
+"mw": 383.5,
+"al": [],
+"d": "2026-12-15"
+},
+"urokinasetypeplasminogenactivators": {
+"n": "urokinase-type plasminogen activators",
+"miss": "2026-12-15"
+},
+"cst210": {
+"n": "CST-210",
+"miss": "2026-12-15",
+"syn": 1
+},
+"nuvisertib": {
+"n": "Nuvisertib",
+"cid": 66598080,
+"smi": "CC(C)(C1CCC(CC1)NC2=NN3C(=NC=C3C4=CC(=CC=C4)C(F)(F)F)C=C2)O",
+"ik": "XRNVABDYQLHODA-UHFFFAOYSA-N",
+"mw": 418.5,
+"al": [
+"tp3654"
+],
+"d": "2026-12-15"
+},
+"acr368": {
+"n": "ACR-368",
+"cid": 46700756,
+"smi": "COC1=C(C(=CC=C1)OCCCN)C2=CC(=NN2)NC3=NC=C(N=C3)C#N",
+"ik": "DOTGPNHGTYJDEP-UHFFFAOYSA-N",
+"mw": 365.4,
+"al": [],
+"d": "2026-12-15"
+},
+"extended": {
+"n": "Extended",
+"miss": "2026-12-15"
+},
+"rinvoq": {
+"n": "Rinvoq",
+"cid": 58557659,
+"smi": "CC[C@@H]1CN(C[C@@H]1C2=CN=C3N2C4=C(NC=C4)N=C3)C(=O)NCC(F)(F)F",
+"ik": "WYQFJHHDOKWSHR-MNOVXSKESA-N",
+"mw": 380.4,
+"al": [],
+"d": "2026-12-15"
+},
+"alixorexton": {
+"n": "Alixorexton",
+"cid": 156417714,
+"smi": "CS(=O)(=O)N[C@H]1CCCN2[C@H]1COC3CCC(CC3)C4=CC=CC=C4OCC2=O",
+"ik": "IHNJMACFBQEKRJ-VHZYLWGESA-N",
+"mw": 422.5,
+"al": [],
+"d": "2026-12-15"
 }
 }
 }
