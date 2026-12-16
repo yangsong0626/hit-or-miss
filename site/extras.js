@@ -105,6 +105,16 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-od]"); if (!b) return;
   e.preventDefault(); openDetail("d", b.dataset.od);
 });
+/* 订阅地址：靶点和公司按名字索引，药物按药名键（和 watchKey 一致） */
+function rssHref(k, key){
+  const id = RSSIDX?.[k]?.[key];
+  return id ? new URL(`rss/${k}/${id}.xml`, SITE()).href : "";
+}
+function rssUrl(k, n){
+  if (k !== "d") return rssHref(k, n);
+  for (const key of drugKeys(n).concat([nk(n)])) { const u = rssHref("d", key); if (u) return u; }
+  return "";
+}
 function watchHit(w, o){
   if (w.k === "t") return (o.tg || []).includes(w.n);
   if (w.k === "c") { const a = nk(w.n), b = nk(o.co); return !!b && (a === b || (a.length >= 5 && (b.startsWith(a) || a.startsWith(b)))); }
@@ -158,8 +168,7 @@ function renderWatch(){
     (REG.all || []).forEach(t => t.group && co.add(t.group)); (NEWS.items || []).forEach(x => { if (x.co) co.add(x.co); if (x.drug) dr.add(x.drug); });
     $("wl-dl").innerHTML = [...tg.map(n => [n, WKIND.t()]), ...[...co].map(n => [n, WKIND.c()]), ...[...dr].map(n => [n, WKIND.d()])].slice(0, 6000).map(([n, k]) => `<option value="${esc(n)}">${esc(k)}</option>`).join("");
   }
-  const rssUrl = (k, n) => { const id = RSSIDX?.[k]?.[n]; return id ? new URL(`rss/${k}/${id}.xml`, SITE()).href : ""; };
-  $("wl-items").innerHTML = w.length ? w.map(x => { const u = x.k !== "d" ? rssUrl(x.k, x.n) : "";
+  $("wl-items").innerHTML = w.length ? w.map(x => { const u = rssUrl(x.k, x.n);
       return `<span class="wl-chip"><span class="sm">${esc(WKIND[x.k]())}</span> <b>${esc(x.n)}</b>${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener" title="RSS">RSS</a> <button class="linkish" data-copy="${esc(u)}">${T("复制订阅地址", "Copy feed URL")}</button>` : ""}<button class="wl-x" data-wrm="${esc(watchKey(x.k, x.n))}" aria-label="${T("移除", "Remove")}">×</button></span>`; }).join("")
     : `<p class="sm">${T("还没有关注任何东西。在上面输入靶点、公司或药名添加；新闻稿读出列表里的 ☆ 也可以一键关注。", "Nothing followed yet. Add a target, company or drug above, or tap ☆ on any topline news item.")}</p>`;
   $("wl-items").querySelectorAll("[data-wrm]").forEach(b => b.addEventListener("click", () => { setWatch(getWatch().filter(x => watchKey(x.k, x.n) !== b.dataset.wrm)); renderWatch(); }));
@@ -266,7 +275,7 @@ $("wl-csv").addEventListener("click", () => {
 
 /* ---------- 药物时间线（详情页 kind = "d"） ---------- */
 function openDrug(key, fromHash){
-  if (!NEWS || !EARLY || !STRUCT) { Promise.all([loadNews(), loadEarly(), loadStruct()]).then(() => openDrug(key, fromHash)); return; }
+  if (!NEWS || !EARLY || !STRUCT || !RSSIDX) { Promise.all([loadNews(), loadEarly(), loadStruct(), loadRss()]).then(() => openDrug(key, fromHash)); return; }
   const seen = new Set(), trials = [];
   [...(REG?.all || []), ...ACTIVE, ...(EARLY || [])].forEach(t => { if (seen.has(t.nct)) return; if ((t.iv || []).some(iv => ivKeys(iv).has(key))) { seen.add(t.nct); trials.push(t); } });
   const news = (NEWS.items || []).filter(x => drugKeys(x.drug).includes(key));
@@ -300,6 +309,7 @@ function openDrug(key, fromHash){
   const html = `<header class="dp-head"><div class="drug-head">${st ? molImg(st, 150, name) : ""}<div>
       <div class="card-head"><span class="meta">${T("药物时间线", "Drug timeline")}</span></div>
       <h2 id="dp-title">${esc(name)} ${starBtn("d", name)}</h2>
+      ${(() => { const u = rssHref("d", key) || rssUrl("d", name); return u ? `<div class="sm">RSS <a href="${esc(u)}" target="_blank" rel="noopener">${T("订阅这个药的读出", "Follow this drug")}</a> <button class="linkish" data-copy="${esc(u)}">${T("复制订阅地址", "Copy feed URL")}</button></div>` : ""; })()}
       <div class="meta">${cos.map(esc).join(" · ")}</div>
       <div class="tags">${mods.map(m => `<span class="tag">${esc(m)}</span>`).join("")}${tgs.map(g => `<button class="tag" data-ls="${esc(g)}">${T("靶点", "Target")} ${esc(g)}</button>`).join("")}${phs[0] ? `<span class="tag">${T("最高", "Furthest")} ${esc(phs[0])}${T(" 期", "")}</span>` : ""}</div>
       ${st ? `<div class="sm smiles">SMILES <code>${esc(cut(st[1], 120))}</code> <button class="linkish" data-copysmi="${esc(st[1])}">${T("复制", "Copy")}</button>${st[2] ? ` · MW ${esc(st[2])}` : ""}</div>` : ""}
@@ -320,6 +330,7 @@ function openDrug(key, fromHash){
   $("dp-body").querySelectorAll("[data-ot]").forEach(b => b.addEventListener("click", () => openDetail("t", b.dataset.ot)));
   $("dp-body").querySelectorAll("[data-ls]").forEach(b => b.addEventListener("click", () => { closeDetail(); goLandscape(b.dataset.ls); }));
   $("dp-body").querySelectorAll("[data-copysmi]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copysmi, b)));
+  $("dp-body").querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy, b)));
   const h = `d-${key}`;
   if (!fromHash && location.hash.slice(1) !== h) { try { history.pushState(null, "", "#" + h); } catch(e) { location.hash = h; } }
 }

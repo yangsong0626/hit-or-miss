@@ -7,9 +7,14 @@
   docs/rss/all.xml           全站：所有新闻稿读出 + 注册库新结果
   docs/rss/t/<id>.xml        单个靶点
   docs/rss/c/<id>.xml        单个公司
-  docs/rss/index.json        {"t": {靶点: id}, "c": {公司: id}}，页面用它找订阅地址
+  docs/rss/d/<id>.xml        单个药物（按药名键，和页面里的 drugKeys 一致）
+  docs/rss/index.json        {"t": {靶点: id}, "c": {公司: id}, "d": {药名键: id}, "dn": {药名键: 显示名}}
 """
-import datetime as dt, email.utils, hashlib, json, os, re
+import collections, datetime as dt, email.utils, hashlib, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_static import is_ctl, main_name, slugify  # noqa: E402
+from molecules import dkeys, nk  # noqa: E402
 from xml.sax.saxutils import escape
 
 KEEP_DAYS = 365
@@ -50,17 +55,28 @@ def collect(news, sets, site):
         meta = " · ".join(z for z in [x.get("co"), x.get("drug"), x.get("ph") and f"Ph {x['ph']}", x.get("ta"), nums_txt(x.get("nums"))] if z)
         rows.append({"d": x["d"], "title": f"[{x.get('v')} / {VL.get(x.get('v'), '')}] {x['t']}", "link": x["u"],
                      "desc": f"{meta}\n{x.get('s', '')}" + (f"\n{site}#t-{x['nct']}" if x.get("nct") else "") + (f"\n{x['note']}" if x.get("note") else ""),
-                     "tg": x.get("tg") or [], "co": x.get("co") or "", "guid": "news-" + x["id"]})
+                     "tg": x.get("tg") or [], "co": x.get("co") or "", "guid": "news-" + x["id"],
+                     "dk": dkeys(x.get("drug")), "dn": {k: main_name(x.get("drug")) for k in dkeys(x.get("drug"))}})
     for t in sets.get("results", []):
         d = t.get("results") or t.get("pcd") or ""
         if d < cut:
             continue
         v = (t.get("as") or {}).get("verdict") or ""
+        dk, dn = [], {}
+        for iv in t.get("iv") or []:
+            if is_ctl(iv):
+                continue
+            ks = list(dkeys(iv.get("n"))) + [k for k in (nk(o) for o in iv.get("on") or []) if len(k) >= 4]
+            for k in ks:
+                if k not in dn:
+                    dn[k] = main_name(iv.get("n"))
+            dk += ks
         lbl = t.get("acronym") or (t.get("iv") or [{}])[0].get("n") or t.get("title", "")
         rows.append({"d": d, "title": f"[{v or '结果'}{' / ' + VL[v] if v in VL else ''}] {lbl}: {t.get('nct')} results posted",
                      "link": f"{site}#t-{t['nct']}", "desc": " · ".join(z for z in [t.get("group"), t.get("phase") and f"Ph {t['phase']}",
                                                                                    (t.get("conditions") or [""])[0], t.get("title")] if z),
-                     "tg": t.get("tg") or [], "co": t.get("group") or "", "guid": "reg-" + t["nct"]})
+                     "tg": t.get("tg") or [], "co": t.get("group") or "", "guid": "reg-" + t["nct"],
+                     "dk": list(dict.fromkeys(dk)), "dn": dn})
     rows.sort(key=lambda r: r["d"], reverse=True)
     return rows
 
@@ -80,27 +96,43 @@ def write_feed(path, title, desc, link, rows):
 
 def build(news, sets, out_dir, site):
     site = site.rstrip("/") + "/"
+    docs = os.path.dirname(os.path.abspath(out_dir))
+
+    def page(rel, fallback):
+        """有静态页就指静态页；没有就退回站内锚点（有些药只出现在新闻稿里，没有静态页）。"""
+        return site + rel if os.path.exists(os.path.join(docs, rel, "index.html")) else site + fallback
     rows = collect(news, sets, site)
     write_feed(os.path.join(out_dir, "all.xml"), "Hit or Miss · 全部读出", "新闻稿读出和注册库新结果", site, rows)
-    by_t, by_c = {}, {}
+    by_t, by_c, by_d = {}, {}, {}
+    names = collections.defaultdict(collections.Counter)
     for r in rows:
         for g in r["tg"]:
             by_t.setdefault(g, []).append(r)
         if r["co"]:
             by_c.setdefault(r["co"], []).append(r)
+        for k in r.get("dk") or []:
+            by_d.setdefault(k, []).append(r)
+            if (r.get("dn") or {}).get(k):
+                names[k][r["dn"][k]] += 1
     # 先清掉旧文件，避免留下已经没有条目的订阅
-    for sub in ("t", "c"):
+    for sub in ("t", "c", "d"):
         d = os.path.join(out_dir, sub)
         if os.path.isdir(d):
             for f in os.listdir(d):
                 if f.endswith(".xml"):
                     os.remove(os.path.join(d, f))
-    idx = {"t": {}, "c": {}, "generated": dt.date.today().isoformat()}
+    idx = {"t": {}, "c": {}, "d": {}, "dn": {}, "generated": dt.date.today().isoformat()}
     for g, rs in by_t.items():
         idx["t"][g] = fid("t:" + g)
-        write_feed(os.path.join(out_dir, "t", idx["t"][g] + ".xml"), f"Hit or Miss · {g}", f"{g} 的临床读出", site + "#target/" + g, rs)
+        write_feed(os.path.join(out_dir, "t", idx["t"][g] + ".xml"), f"Hit or Miss · {g}", f"{g} 的临床读出", page("target/" + slugify(g), ""), rs)
     for c, rs in by_c.items():
         idx["c"][c] = fid("c:" + c)
         write_feed(os.path.join(out_dir, "c", idx["c"][c] + ".xml"), f"Hit or Miss · {c}", f"{c} 的临床读出", site, rs)
+    for k, rs in by_d.items():
+        # 只给真有过读出的药建订阅；显示名取出现最多的那个写法
+        idx["d"][k] = fid("d:" + k)
+        idx["dn"][k] = names[k].most_common(1)[0][0] if names[k] else k
+        write_feed(os.path.join(out_dir, "d", idx["d"][k] + ".xml"), f"Hit or Miss · {idx['dn'][k]}",
+                   f"{idx['dn'][k]} 的临床读出", page("drug/" + k, "#d-" + k), rs)
     json.dump(idx, open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    return len(rows), len(idx["t"]), len(idx["c"])
+    return len(rows), len(idx["t"]), len(idx["c"]), len(idx["d"])
