@@ -26,7 +26,7 @@ cls("gpcr", "G 蛋白偶联受体", "GPCRs", [
  ("gpcr_dev", "发育通路受体", "Developmental pathway receptors", ["Hedgehog / SMO","Wnt 通路"]),
 ])
 cls("ion", "离子通道", "Ion channels", [
- ("ion_all", "离子通道", "Ion channels", ["Nav1.7 / Nav1.8","Nav（其他）","Kv7 (KCNQ)","NMDA 受体","GABA-A 受体","P2X3","CFTR"]),
+ ("ion_all", "离子通道", "Ion channels", ["Nav1.7 / Nav1.8","Nav（其他）","Kv7 (KCNQ)","NMDA 受体","GABA-A 受体","P2X3","TRPV1 / TRPA1 / TRPM","CFTR"]),
 ])
 cls("nr", "核受体与转录因子", "Nuclear receptors and transcription factors", [
  ("nr_hormone", "激素核受体", "Hormone nuclear receptors", ["ER (ESR1)","AR","GR（糖皮质激素受体）","盐皮质激素受体","THR-β","FXR"]),
@@ -149,7 +149,7 @@ P = [
  ("psych", "精神与睡眠", "Psychiatry and sleep", "精神分裂症从多巴胺受体转向毒蕈碱 M1/M4 和 TAAR1；抑郁有 5-HT2A 致幻剂、NMDA 和 κ 阿片；睡眠是食欲素受体。", "Schizophrenia is moving from dopamine receptors to muscarinic M1/M4 and TAAR1; depression has 5-HT2A psychedelics, NMDA and κ-opioid; sleep is the orexin receptors.",
   [["多巴胺受体","毒蕈碱受体 M1/M4","TAAR1","5-HT2A","NMDA 受体","κ 阿片受体","GABA-A 受体","食欲素受体"]]),
  ("pain", "疼痛、癫痫与咳嗽", "Pain, epilepsy and cough", "Nav1.7/1.8 是外周痛觉通道；Kv7、SV2A 用于癫痫；P2X3 用于慢性咳嗽；CGRP 用于偏头痛。", "Nav1.7/1.8 carry peripheral pain; Kv7 and SV2A treat epilepsy; P2X3 treats chronic cough; CGRP treats migraine.",
-  [["Nav1.7 / Nav1.8","Nav（其他）","Kv7 (KCNQ)","SV2A","P2X3","CGRP / CGRP 受体","FAAH / MAGL","CB1"]]),
+  [["Nav1.7 / Nav1.8","Nav（其他）","Kv7 (KCNQ)","SV2A","P2X3","TRPV1 / TRPA1 / TRPM","CGRP / CGRP 受体","FAAH / MAGL","CB1"]]),
  ("epi_onc", "表观遗传与转录依赖", "Epigenetic and transcriptional dependencies", "Menin–KMT2A 驱动特定白血病；EZH2、PRMT5、LSD1、BET 和 CDK7/CDK9 是转录调控的不同环节。", "Menin–KMT2A drives specific leukaemias; EZH2, PRMT5, LSD1, BET and CDK7/CDK9 hit different points of transcriptional control.",
   [["Menin","EZH2","LSD1","HDAC","SETDB1","WDR5","BRD4 / BET","CDK7","CDK9"]]),
 ]
