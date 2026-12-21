@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-15",
+"generated": "2026-12-21",
 "items": [
 {
 "d": "",
@@ -200,6 +200,24 @@
 "nct": null,
 "ph": "3",
 "id": "ga7ffa75b9"
+},
+{
+"d": "2026-12-15",
+"u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOLVVwU01KS3dtY19tYkR5VXRnRERSTHp6dGtBazlpX0tkaERNblpocG5wMlg5ZXQ0ai1MRS1nMGZtaEJiS1FfMUd6eGdmWkZiR0hSMzVMTGMzdlNtMHQtSWY4UnlHRWNSRFR3dTRRV25HRnUxQVhHR1VXeHZocnk2UWpkeTF2RUFMVDNEdFhwazhXeWxZcm1DNnE0MGZpZTdWRXRpSDR3MmhpWnRRZlBOTjZhYnBpc1BFdHY2dkpyalpkREQw?oc=5",
+"s": "Investing.com UK",
+"t": "Cardiff Oncology reports Phase 2 data, plans Phase 3 trial in 2027",
+"lang": "en",
+"when": "2027",
+"start": "2027-01-01",
+"end": "2027-12-31",
+"snip": "Cardiff Oncology reports Phase 2 data, plans Phase 3 trial in 2027",
+"drug": "",
+"co": "Cardiff Oncology",
+"tg": [],
+"ta": "肿瘤",
+"nct": null,
+"ph": "3",
+"id": "g44aa8531c"
 },
 {
 "d": "2026-11-19",

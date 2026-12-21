@@ -7985,7 +7985,9 @@
 "smi": "C[C@H]1C2=C(N(N=C2CCN1C(=O)C3=C(N4C=CC(=CC4=C3)[C@H]5CCOC(C5)(C)C)C6(CC6)C7=NOC(=O)N7)C8=CC(=C(C=C8)F)C9CC9)N1C=CN(C1=O)C1=C(C2=C(C=C1)N(N=C2)C)F",
 "ik": "JMKBTILBGROESC-WNJJXGMVSA-N",
 "mw": 880.9,
-"al": [],
+"al": [
+"azd5004ecc5004"
+],
 "d": "2026-11-09"
 },
 "bofanglutida": {
@@ -8858,7 +8860,10 @@
 "smi": "C=CC(=O)N1CCC[C@H](C1)N2C3=C(C(=NC=C3)N)N(C2=O)C4=CC=C(C=C4)OC5=CC=CC=C5",
 "ik": "KOEUOFPEZFUWRF-LJQANCHMSA-N",
 "mw": 455.5,
-"al": [],
+"al": [
+"cenrifki",
+"sar442168"
+],
 "d": "2026-11-09"
 },
 "esketamine": {
@@ -25138,6 +25143,152 @@
 "mw": 422.5,
 "al": [],
 "d": "2026-12-15"
+},
+"bexobrutideg": {
+"n": "Bexobrutideg",
+"cid": 156464216,
+"smi": "CN1CCN(C1=O)[C@@H]2CCCN(C2)C3=CN=C(C(=N3)NC4=CC=C(C=C4)C5CCN(CC5)CC6CCN(CC6)C7=CN=C(C=C7)C(=O)N[C@H]8CCC(=O)NC8=O)C(=O)N",
+"ik": "HPTPDBYCFHFWJG-CWTKIQHKSA-N",
+"mw": 807.0,
+"al": [],
+"d": "2026-12-21"
+},
+"isla101": {
+"n": "ISLA101",
+"miss": "2026-12-21",
+"syn": 1
+},
+"dengue1livevirushumanchallenge": {
+"n": "Dengue 1 Live Virus Human Challenge",
+"miss": "2026-12-21"
+},
+"eliglustatgz385660": {
+"n": "Eliglustat GZ385660",
+"miss": "2026-12-21"
+},
+"imiglucerasegz437843": {
+"n": "Imiglucerase GZ437843",
+"miss": "2026-12-21"
+},
+"glpg3667": {
+"n": "GLPG3667",
+"cid": 138560421,
+"smi": "CC1=CC(=NC=C1OC2=NC3=C(C(=C2)NC4=NN=C(C=C4)N5CCOCC5)N=CN3C)C#N",
+"ik": "GXELZXDURVDKHP-UHFFFAOYSA-N",
+"mw": 443.5,
+"al": [
+"cadefrecitinib"
+],
+"d": "2026-12-21"
+},
+"agitatedsalinesoc": {
+"n": "Agitated Saline SoC",
+"miss": "2026-12-21"
+},
+"asi02": {
+"n": "ASI-02",
+"miss": "2026-12-21",
+"syn": 1
+},
+"bi1291583": {
+"n": "BI 1291583",
+"miss": "2026-12-21",
+"syn": 1
+},
+"sterilebuffered": {
+"n": "Sterile buffered",
+"miss": "2026-12-21"
+},
+"abbv177": {
+"n": "ABBV-177",
+"miss": "2026-12-21",
+"syn": 1
+},
+"cs43158": {
+"n": "CS43158",
+"cid": 66520112,
+"smi": "C1CC(C1)C2=CN=C(N=C2)Br",
+"ik": "WMLGCGIGOIIDBS-UHFFFAOYSA-N",
+"mw": 213.1,
+"al": [],
+"d": "2026-12-21"
+},
+"chiglitazar": {
+"n": "Chiglitazar",
+"cid": 71402018,
+"smi": "C1=CC=C2C(=C1)C3=CC=CC=C3N2CCOC4=CC=C(C=C4)C[C@@H](C(=O)O)NC5=CC=CC=C5C(=O)C6=CC=C(C=C6)F",
+"ik": "QNLWMPLUWMWDMQ-YTTGMZPUSA-N",
+"mw": 572.6,
+"al": [],
+"d": "2026-12-21"
+},
+"mno863": {
+"n": "MNO-863",
+"miss": "2026-12-21",
+"syn": 1
+},
+"apastec": {
+"n": "A-Paste-C",
+"miss": "2026-12-21"
+},
+"azrmd00105": {
+"n": "AZR-MD-001 0.5%",
+"miss": "2026-12-21"
+},
+"hrs6093": {
+"n": "HRS-6093",
+"miss": "2026-12-21",
+"syn": 1
+},
+"pidnarulex": {
+"n": "Pidnarulex",
+"cid": 25257557,
+"smi": "CC1=CN=C(C=N1)CNC(=O)C2=C3N(C4=CC=CC=C4S3)C5=C(C2=O)C=CC(=N5)N6CCCN(CC6)C",
+"ik": "XGPBJCHFROADCK-UHFFFAOYSA-N",
+"mw": 513.6,
+"al": [
+"cx5461"
+],
+"d": "2026-12-21"
+},
+"ac1101": {
+"n": "AC-1101",
+"cid": 2734326,
+"smi": "B(C1=CC=C(C=C1)C#N)(O)O",
+"ik": "CEBAHYWORUOILU-UHFFFAOYSA-N",
+"mw": 146.9,
+"al": [],
+"d": "2026-12-21"
+},
+"hs10506": {
+"n": "HS-10506",
+"miss": "2026-12-21",
+"syn": 1
+},
+"zolpidem": {
+"n": "Zolpidem",
+"cid": 5732,
+"smi": "CC1=CC=C(C=C1)C2=C(N3C=C(C=CC3=N2)C)CC(=O)N(C)C",
+"ik": "ZAFYATHCZYHLPB-UHFFFAOYSA-N",
+"mw": 307.4,
+"al": [],
+"d": "2026-12-21"
+},
+"tfx06": {
+"n": "TFX06",
+"miss": "2026-12-21",
+"syn": 1
+},
+"k321": {
+"n": "K-321",
+"cid": 11625386,
+"smi": "C[C@H]1CNCCCN1S(=O)(=O)C2=CC=CC3=CN=CC(=C32)F.O.O.Cl",
+"ik": "CMDJNMACGABCKQ-XVSRHIFFSA-N",
+"mw": 395.9,
+"al": [
+"ripasudilk321"
+],
+"d": "2026-12-21"
 }
 }
 }
