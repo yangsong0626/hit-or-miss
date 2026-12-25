@@ -2386,6 +2386,49 @@
   "IBI302": [
    "VEGF / VEGFR",
    "补体 C3"
-  ]
+  ],
+  "phentolamine": "α 肾上腺素受体",
+  "Ampreloxetine": "单胺转运体 (NET/DAT/SERT)",
+  "Apraclonidine Hydrochloride": "α 肾上腺素受体",
+  "Bepirovirsen": "HBsAg（反义）",
+  "Brexucabtagene Autoleucel": "CD19",
+  "Budigalimab": "PD-1 / PD-L1",
+  "Carbetocin": "催产素受体 (OXTR)",
+  "Cenobamate": [
+   "GABA-A 受体",
+   "Nav1.7 / Nav1.8"
+  ],
+  "Centanafadine": "单胺转运体 (NET/DAT/SERT)",
+  "Condoliase": "软骨素酶（髓核溶解）",
+  "Dexlansoprazole": "H+/K+-ATPase",
+  "Elismetrep": "TRPV1 / TRPA1 / TRPM",
+  "Estetrol": "ER (ESR1)",
+  "Fludarabine": [
+   "DNA 聚合酶",
+   "核糖核苷酸还原酶"
+  ],
+  "Inhaled Treprostinil": "前列环素 IP 受体",
+  "JNJ-63733657": "Tau",
+  "Linsitinib": "IGF-1R",
+  "Lorecivivint": "Wnt 通路",
+  "Lumateperone": [
+   "5-HT2A",
+   "多巴胺受体"
+  ],
+  "Neflamapimod": "p38 MAPK",
+  "Nitric Oxide": "sGC",
+  "PF-06823859": "IFNAR / I 型干扰素",
+  "Pegvaliase": "苯丙氨酸解氨酶（酶替代）",
+  "Pemigatinib": "FGFR（泛）",
+  "Qutenza": "TRPV1 / TRPA1 / TRPM",
+  "Relacorilant": "GR（糖皮质激素受体）",
+  "Rifaximin SSD": "细菌 RNA 聚合酶",
+  "Ripasudil": "ROCK",
+  "SEP-363856": [
+   "5-HT（其他）",
+   "TAAR1"
+  ],
+  "Veligrotug": "IGF-1R",
+  "Venglustat": "GCS (UGCG)"
  }
 }
