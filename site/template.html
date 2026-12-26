@@ -435,6 +435,46 @@ table.dp-t{min-width:0;font-size:var(--fs-3);margin:6px 0}
 .tg-base{margin:0 0 10px;font-size:var(--fs-3);color:var(--muted);border-left:3px solid var(--accent);padding-left:9px;line-height:1.6}
 .tg-base b{font-family:var(--f-mono);color:var(--accent);font-size:var(--fs-4)}
 .tg-auto{font-size:var(--fs-1);color:var(--muted);font-family:var(--f-mono)}
+/* 钱与战绩 */
+.mny-chart{width:100%;height:auto;display:block;margin:4px 0 2px}
+.mny-chart .q-l{fill:var(--neg-soft)}.mny-chart .q-r{fill:var(--pos-soft)}
+.mny-chart .grid{stroke:var(--line);stroke-width:1}
+.mny-chart .bl{stroke:var(--accent);stroke-width:2;stroke-dasharray:3 3}
+.mny-chart .bllbl{fill:var(--accent);font-size:11px;font-family:var(--f-mono)}
+.mny-chart .ax{fill:var(--muted);font-size:11px;font-family:var(--f-mono)}
+.mny-chart .axt{fill:var(--muted);font-size:12px}
+.mny-chart .qn{fill:var(--muted);font-size:12px;opacity:.75}
+.mny-chart .qn-hi{fill:var(--pos);opacity:1;font-weight:600}
+/* 置信区间：n 小的时候这条横线会铺满整个轴，那正是要让人看见的 */
+.mny-chart .ci{stroke:var(--muted);stroke-width:1.5;opacity:.33}
+.mny-chart .pt{fill:var(--ink);opacity:.55;stroke:var(--surface);stroke-width:1.5;cursor:pointer}
+.mny-chart .pt-hi{fill:var(--pos);opacity:.8}
+.mny-chart .pt-lo{fill:var(--mix);opacity:.9}
+.mny-chart .lbl{fill:var(--ink);font-size:11.5px;dominant-baseline:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.mny-row{display:grid;grid-template-columns:170px 1fr 56px 132px;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:var(--fs-2)}
+.mny-row:last-child{border-bottom:0}
+.mny-row .nm{font-weight:600;font-size:var(--fs-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mny-row .bar{background:var(--line);height:9px;border-radius:2px;overflow:hidden}
+.mny-row .bar i{display:block;height:100%;background:var(--ink);opacity:.62}
+.mny-row .val{font-family:var(--f-mono);text-align:right;font-size:var(--fs-3)}
+.mny-row .sub2{color:var(--muted);font-family:var(--f-mono);font-size:var(--fs-1)}
+.mny-row.zero{grid-template-columns:170px 1fr}
+.mny-row.zero .nm{color:var(--mix)}
+.mny-row.zero .z{color:var(--muted)}
+.mny-row.zero .z b{font-family:var(--f-mono);color:var(--mix);font-size:var(--fs-3)}
+.mny-n1{font-style:normal;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:1px}
+.mny-cut{border-left:3px solid var(--line);padding-left:12px;font-size:var(--fs-2);color:var(--muted);margin:10px 0 2px}
+.mny-lim{border-left:3px solid var(--mix);padding-left:14px;margin:20px 0 0;color:var(--muted);font-size:var(--fs-2)}
+.mny-lim b{color:var(--ink)}
+.mny-lim ul{margin:6px 0 0;padding-left:18px}
+.mny-lim li{margin:4px 0}
+@media (prefers-color-scheme:dark){.mny-chart .qn{opacity:.95}.mny-chart .ci{opacity:.42}}
+@media (max-width:720px){
+  .mny-row{grid-template-columns:1fr 54px;grid-template-areas:"n v" "b b" "s s";gap:3px 10px;padding:9px 0}
+  .mny-row .nm{grid-area:n}.mny-row .val{grid-area:v}.mny-row .bar{grid-area:b}.mny-row .sub2{grid-area:s}
+  .mny-row.zero{grid-template-columns:1fr;grid-template-areas:"n" "z"}
+  .mny-row.zero .nm{grid-area:n;white-space:normal;overflow:visible}.mny-row.zero .z{grid-area:z}
+}
 .tg-row .sm{grid-column:1/-1;color:var(--muted);font-size:var(--fs-2)}
 .tg-items{list-style:none;margin:0 0 8px;padding:0 0 0 4px}
 .tg-items li{font-size:var(--fs-3);padding:3px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px}
@@ -642,6 +682,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-si
     <button id="tab-tgx" role="tab" aria-selected="false" data-tab="tgx">靶点</button>
     <button id="tab-tax" role="tab" aria-selected="false" data-tab="tax">治疗领域</button>
     <button id="tab-ma" role="tab" aria-selected="false" data-tab="ma">并购</button>
+    <button id="tab-mny" role="tab" aria-selected="false" data-tab="mny">钱与战绩</button>
     <button id="tab-nw" role="tab" aria-selected="false" data-tab="nw">新闻稿读出</button>
     <button id="tab-wl" role="tab" aria-selected="false" data-tab="wl">我的关注</button>
     <button id="tab-cal" role="tab" aria-selected="false" data-tab="cal">读出日历</button>
@@ -702,6 +743,14 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-si
       <div class="block-head"><h2>并购案例</h2><span class="regmeta" id="ma-meta"></span></div>
       <p class="sub" id="ma-sub">2019 年以来金额不低于 10 亿美元的创新药收购（含或有付款 CVR 和里程碑在内的总额），不含医疗器械、工具、仿制药和动物保健。每条注明收购时核心资产所处的阶段和靶点，用来看谁在买、买什么、在哪个阶段出手。点图里的柱子或买家名可以筛选下面的列表。</p>
       <div id="ma-body"></div>
+    </section>
+  </div>
+
+  <div id="panel-mny" class="panel" hidden>
+    <section class="block">
+      <div class="block-head"><h2>钱与战绩</h2><span class="regmeta" id="mny-meta"></span></div>
+      <p class="sub" id="mny-sub">把并购付出的真金白银按靶点拆开，再对上同一个靶点在本库里的临床战绩。这不是销售额预测 —— 本库没有销售、流行病学或定价数据。它回答的是一个能查证的问题：市场为这个靶点付过多少钱，那些钱换回了几次「达到主要终点」。</p>
+      <div id="mny-body"></div>
     </section>
   </div>
 
@@ -1051,7 +1100,7 @@ const LENS = {
   bd:{name:"BD / 投资视角", note:"从交易出发：近年的并购案例按买家、领域、阶段可视化，再看还没被买走的资产和被搁置的项目。精选解读显示竞争与价值层面的点评。"},
   md:{name:"临床医生视角", note:"从治疗领域出发：按适应症并排比较各试验的主要终点数据和即将读出的试验。精选解读显示临床层面的点评。"}
 };
-const ROLE_TABS = {rd:["tg","tgx","nw","wl","cal","ls","mo","cur","reg"], md:["tg","tax","nw","wl","cal","cur","tl","reg"], bd:["tg","ma","nw","wl","cal","deal","co","sh","ov","tl","reg"]};
+const ROLE_TABS = {rd:["tg","tgx","nw","wl","cal","ls","mny","mo","cur","reg"], md:["tg","tax","nw","wl","cal","cur","tl","reg"], bd:["tg","ma","mny","nw","wl","cal","deal","co","sh","ov","tl","reg"]};
 
 /* 精选读出、同类联动、日历都来自 data/curated.json（构建时内嵌） */
 const EMB = (() => { try { return JSON.parse(document.getElementById("trials-data")?.textContent || "null"); } catch(e) { return null; } })();
@@ -1416,7 +1465,7 @@ function renderReg(){
 }
 ["rq","r-ta","r-mod","r-ph","r-vd"].forEach(id => $(id).addEventListener("input", () => { regLimit = 200; renderReg(); }));
 
-const TABS = ["tgx","tax","ma","nw","wl","cal","ov","co","mo","ls","tl","sh","tg","cur","deal","reg"];
+const TABS = ["tgx","tax","ma","mny","nw","wl","cal","ov","co","mo","ls","tl","sh","tg","cur","deal","reg"];
 function showTab(t, opts){
   opts = opts || {};
   if (!TABS.includes(t)) t = ROLE_TABS[lens][0];
@@ -1426,6 +1475,7 @@ function showTab(t, opts){
   if (t === "tgx") renderTgx();
   if (t === "tax") renderTax();
   if (t === "ma") renderMA();
+  if (t === "mny") renderMoney();
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===t ? "true":"false"));
   TABS.forEach(k => { $("panel-"+k).hidden = k!==t; });
   try{ localStorage.setItem("hom-tab", t); }catch(e){}

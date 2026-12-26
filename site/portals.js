@@ -677,3 +677,142 @@ function maNextHTML(){
     <p class="sub">${T("大药企的专利到期越集中、近年补充的管线越少，买的动力越大。每张卡片列出主要产品的美国专利 / 独占期到期年份、近三年的收购，以及交易候选里领域对得上的资产。这是推理线索，不是预测。", "Big pharma buy more when patent expiries cluster and recent pipeline additions are thin. Each card lists key products' US exclusivity end years, acquisitions in the last three years, and deal candidates in matching areas. These are leads, not predictions.")}</p>
     <div class="next-grid">${cards}</div><button class="more-link" style="margin-top:12px" data-godeal>${T("看全部交易候选", "All deal candidates")} →</button></section>`;
 }
+
+/* ---------- 钱与战绩：并购付出 × 临床战绩 ----------
+   数据全部来自页面里已有的两份：EMB.ma.deals（真实成交价）和 targetRows()（读出判定）。
+   一笔交易的金额按它标注的靶点数均分 —— 这是个粗假设，页面底部的限制里写明了。 */
+let mnyMinN = 3;
+function mnyData(){
+  const score = new Map(targetRows().map(r => [r.tgt, r]));
+  const pay = {}, dl = {};
+  ((EMB && EMB.ma && EMB.ma.deals) || []).forEach(x => {
+    const tg = x.tg || [], v = x.v || 0;
+    if (!tg.length) return;
+    tg.forEach(g => { pay[g] = (pay[g] || 0) + v / tg.length; (dl[g] = dl[g] || []).push(x); });
+  });
+  const rows = [];
+  Object.keys(pay).forEach(g => {
+    const r = score.get(g); if (!r) return;
+    const n = r.hit + r.miss + r.even;
+    rows.push({g, paid:pay[g], hit:r.hit, miss:r.miss, even:r.even, n, rate:r.hit/n,
+               per:r.hit ? pay[g]/r.hit : null, nd:dl[g].length});
+  });
+  rows.sort((a, b) => b.paid - a.paid);
+  const attributed = Object.values(pay).reduce((a, b) => a + b, 0);
+  return {rows, pay, attributed, nPaid:Object.keys(pay).length};
+}
+/* Wilson 95% 区间。n=1 时几乎铺满 0–1，正好说明那一个读出什么都证明不了。 */
+function wilson(k, n){
+  const z = 1.96, p = k/n, den = 1 + z*z/n;
+  const c = (p + z*z/(2*n))/den, h = z*Math.sqrt(p*(1-p)/n + z*z/(4*n*n))/den;
+  return [Math.max(0, c-h), Math.min(1, c+h)];
+}
+function mnyScatter(rows, base){
+  const W = 900, H = 450, L = 60, R = 26, Tp = 28, Bt = 54, PW = W-L-R, PH = H-Tp-Bt;
+  const lo = 1, hi = Math.max(90, Math.ceil(Math.max(...rows.map(r => r.paid))));
+  const X = v => L + v*PW;
+  const Y = v => Tp + PH - (Math.log10(Math.max(v, lo)) - Math.log10(lo))/(Math.log10(hi) - Math.log10(lo))*PH;
+  const o = [`<rect x="${L}" y="${Tp}" width="${(X(base)-L).toFixed(1)}" height="${PH}" class="q-l"/>`,
+             `<rect x="${X(base).toFixed(1)}" y="${Tp}" width="${(L+PW-X(base)).toFixed(1)}" height="${PH}" class="q-r"/>`];
+  [1,2,5,10,20,50].filter(v => v <= hi).forEach(v => {
+    const y = Y(v);
+    o.push(`<line x1="${L}" y1="${y.toFixed(1)}" x2="${L+PW}" y2="${y.toFixed(1)}" class="grid"/>`,
+           `<text x="${L-9}" y="${(y+4).toFixed(1)}" class="ax" text-anchor="end">${v}</text>`);
+  });
+  [0,.25,.5,.75,1].forEach(v => o.push(`<text x="${X(v).toFixed(1)}" y="${Tp+PH+20}" class="ax" text-anchor="middle">${v*100}%</text>`));
+  o.push(`<line x1="${X(base).toFixed(1)}" y1="${Tp-6}" x2="${X(base).toFixed(1)}" y2="${Tp+PH}" class="bl"/>`,
+         `<text x="${(X(base)+6).toFixed(1)}" y="${Tp-13}" class="bllbl">${T("全库基线","Library baseline")} ${(base*100).toFixed(0)}%</text>`,
+         `<text x="${L+9}" y="${Tp+17}" class="qn">${T("贵，但还没打中","Costly, no hit yet")}</text>`,
+         `<text x="${L+PW-9}" y="${Tp+17}" class="qn" text-anchor="end">${T("贵，且打中了","Costly, and hit")}</text>`,
+         `<text x="${L+9}" y="${Tp+PH-11}" class="qn">${T("便宜，也没打中","Cheap, no hit")}</text>`,
+         `<text x="${L+PW-9}" y="${Tp+PH-11}" class="qn qn-hi" text-anchor="end">${T("便宜，却打中了 ← 机会在这里","Cheap, and hit ← look here")}</text>`);
+  const placed = [];
+  rows.forEach(r => {
+    const x = X(r.rate), y = Y(r.paid), rad = 3.4 + 1.7*Math.sqrt(r.n), ci = wilson(r.hit, r.n);
+    const cls = r.rate > base ? "pt pt-hi" : (r.hit === 0 ? "pt pt-lo" : "pt");
+    const per = r.per === null ? T("未命中","no hit") : r.per.toFixed(1);
+    const tip = `${r.g}｜${T("付出","Paid")} ${r.paid.toFixed(1)}B · ${r.hit}:${r.miss}${r.even ? ":"+r.even : ""} (${r.n})｜`
+              + `${(r.rate*100).toFixed(0)}% [${(ci[0]*100).toFixed(0)}–${(ci[1]*100).toFixed(0)}%]｜${T("每次达到","per hit")} ${per}`;
+    o.push(`<line x1="${X(ci[0]).toFixed(1)}" y1="${y.toFixed(1)}" x2="${X(ci[1]).toFixed(1)}" y2="${y.toFixed(1)}" class="ci"/>`,
+           `<a href="#target/${enc(r.g)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" class="${cls}"><title>${esc(tip)}</title></circle></a>`);
+    let opts = [[rad+7,4,"start"],[-rad-7,4,"end"],[0,-rad-8,"middle"],[0,rad+16,"middle"]];
+    if (x > L + PW*0.82) opts = [opts[1], opts[2], opts[3], opts[0]];  // 贴右边界的先往左放，不然标签被裁掉
+    for (const [dx, dy, anc] of opts){
+      const lx = x+dx, ly = y+dy;
+      if (lx < L+4 || lx > L+PW-4) continue;
+      if (placed.every(([px, py]) => Math.abs(lx-px) > 96 || Math.abs(ly-py) > 13)){
+        placed.push([lx, ly]);
+        o.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" class="lbl">${esc(r.g)}</text>`);
+        break;
+      }
+    }
+  });
+  o.push(`<text x="${(L+PW/2).toFixed(1)}" y="${H-9}" text-anchor="middle" class="axt">${T("临床命中率（横线为 95% 置信区间）","Clinical hit rate (bars: 95% CI)")}</text>`,
+         `<text transform="translate(15,${(Tp+PH/2).toFixed(1)}) rotate(-90)" text-anchor="middle" class="axt">${T("并购付出 · 十亿美元（对数）","M&amp;A paid · $B (log)")}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" class="mny-chart" role="img" aria-label="${T("并购付出与临床命中率","M&amp;A paid vs clinical hit rate")}">${o.join("")}</svg>`;
+}
+function renderMoney(){
+  if (!REG || !(EMB && EMB.ma)) { $("mny-body").innerHTML = `<div class="empty">${T("没有并购数据。","No M&A data.")}</div>`; return; }
+  const B = baseRate();
+  if (!B) { $("mny-body").innerHTML = `<div class="empty">${T("没有可用的基线。","No baseline available.")}</div>`; return; }
+  const D = mnyData(), rows = D.rows;
+  const solid = rows.filter(r => r.n >= mnyMinN), thin = rows.filter(r => r.n < mnyMinN);
+  const n1 = rows.filter(r => r.n === 1).length;
+  const scored = rows.reduce((a, r) => a + r.paid, 0);
+  const all = ((EMB.ma.deals) || []).reduce((a, x) => a + (x.v || 0), 0);
+  $("mny-meta").textContent = T(`${rows.length} 个靶点 · ${EMB.ma.deals.length} 笔并购`,
+                                `${rows.length} targets · ${EMB.ma.deals.length} deals`);
+  const kpi = [[`$${all.toFixed(0)}B`, T(`${EMB.ma.deals.length} 笔并购的总金额`, `across ${EMB.ma.deals.length} deals`)],
+               [`$${D.attributed.toFixed(0)}B`, T(`能归到靶点（${D.nPaid} 个）`, `attributed to a target (${D.nPaid})`)],
+               [`$${scored.toFixed(0)}B`, T(`既有钱、又有读出（${rows.length} 个靶点）`, `money and readouts (${rows.length} targets)`)],
+               [null, T("每次达到主要终点的中位价", "median price per endpoint hit")]];
+  const zero = rows.filter(r => r.hit === 0);
+  const hits = rows.filter(r => r.hit).sort((a, b) => b.per - a.per);
+  const mx = hits.length ? hits[0].per : 1;
+  // 中位数用有命中的那一批算；零命中的靶点没有这个比值，算进去只会把它变成另一个数
+  const ps = hits.map(r => r.per).sort((a, b) => a - b);
+  const medPer = ps.length ? `$${(ps.length % 2 ? ps[(ps.length-1)/2] : (ps[ps.length/2-1]+ps[ps.length/2])/2).toFixed(1)}B` : "—";
+  const lk = g => `<a href="#target/${enc(g)}">${esc(g)}</a>`;
+  const list = zero.map(r => {
+      const rec = [r.miss ? T(`${r.miss} 项未达到`, `${r.miss} missed`) : "", r.even ? T(`${r.even} 项打平`, `${r.even} drew`) : ""].filter(Boolean).join("，");
+      return `<li class="mny-row zero"><span class="nm">${lk(r.g)}</span><span class="z">`
+           + T(`付出 <b>${r.paid.toFixed(1)}</b>，${r.n} 项读出<b>零次达到</b>（${rec}）`,
+               `paid <b>${r.paid.toFixed(1)}</b>, <b>zero hits</b> in ${r.n} readouts (${rec})`) + `</span></li>`;
+    }).concat(hits.map(r =>
+      `<li class="mny-row"><span class="nm">${lk(r.g)}${r.n === 1 ? ' <i class="mny-n1">n=1</i>' : ""}</span>`
+      + `<span class="bar"><i style="width:${(r.per/mx*100).toFixed(1)}%"></i></span>`
+      + `<span class="val">${r.per.toFixed(1)}</span>`
+      + `<span class="sub2">${r.paid.toFixed(1)} ÷ ${T(`${r.hit} 次达到`, `${r.hit} hits`)}</span></li>`)).join("");
+  const sel = [1,2,3,5].map(v => `<option value="${v}"${v === mnyMinN ? " selected" : ""}>${T(`至少 ${v} 项读出`, `at least ${v} readouts`)}</option>`).join("");
+  const cut = thin.length
+    ? `<p class="mny-cut">` + T(
+        `散点图只画读出数 ≥ ${mnyMinN} 的 <b>${solid.length}</b> 个靶点。另外 ${thin.length} 个（共付出约 ${thin.reduce((a,r)=>a+r.paid,0).toFixed(0)} 十亿美元）读出太少 —— 其中 <b>${n1} 个只有一次读出</b>，画上去必然钉在 0% 或 100%，那是分母造成的，不是靶点造成的：`,
+        `The chart shows only the <b>${solid.length}</b> targets with ≥ ${mnyMinN} readouts. The other ${thin.length} (about $${thin.reduce((a,r)=>a+r.paid,0).toFixed(0)}B) have too few — <b>${n1} have exactly one</b>, which pins them at 0% or 100% for no reason but the denominator: `)
+      + thin.slice(0, 10).map(r => `${lk(r.g)}${T("（", " (")}${r.paid.toFixed(1)}${T("）", ")")}`).join(T("、", ", "))
+      + (thin.length > 10 ? T(" 等", ", and more") : "") + `</p>`
+    : "";
+  $("mny-body").innerHTML =
+      `<p class="tg-base">` + T(
+         `本库对照试验的整体命中率 <b>${(B.rate*100).toFixed(0)}%</b>（${B.hit} / ${B.n}）—— 散点图里竖着的虚线就是它。靶点落在它右边，才算战绩优于平均。`,
+         `Baseline hit rate across controlled trials in this library: <b>${(B.rate*100).toFixed(0)}%</b> (${B.hit} / ${B.n}) — the dashed line in the chart. Right of it beats the average.`) + `</p>`
+    + `<div class="kpis ma-kpis">` + kpi.map(([n, l]) => `<div><div class="n">${n === null ? medPer : n}</div><div class="l">${l}</div></div>`).join("") + `</div>`
+    + `<div class="row" style="margin:14px 0 0"><label class="sm" for="mny-minn">${T("证据门槛","Evidence floor")}</label> <select id="mny-minn">${sel}</select></div>`
+    + cut
+    + (solid.length ? mnyScatter(solid, B.rate) : `<div class="empty">${T("这个门槛下没有靶点。","No targets at this floor.")}</div>`)
+    + `<h3 style="margin:26px 0 2px;font-size:var(--fs-5)">${T("每一次「达到主要终点」，市场付了多少","What the market paid per primary-endpoint hit")}</h3>`
+    + `<p class="sm" style="margin:0 0 10px;color:var(--muted)">` + T(
+        "把付出除以达到次数，「贵」和「准」压成一个可比的价格。标 <i class=\"mny-n1\">n=1</i> 的只有一次读出，那个比值随时会变。",
+        "Paid ÷ hits: one comparable price for \"expensive\" and \"accurate\". Rows marked <i class=\"mny-n1\">n=1</i> rest on a single readout.") + `</p>`
+    + `<ol class="mny-list" style="list-style:none;margin:0;padding:0">${list}</ol>`
+    + `<div class="mny-lim"><b>${T("四条必须说在前面的限制","Four limits, stated up front")}</b><ul>`
+    + [T("<b>这是已付的价格，不是未来的销售额。</b>本库没有任何销售、流行病学或定价数据。价格里既有对未来收入的预期，也有竞标溢价和买方自己的专利悬崖。",
+         "<b>This is price paid, not future sales.</b> This library holds no sales, epidemiology or pricing data. A price carries revenue expectations, bidding premiums and the buyer's own patent cliff alike."),
+       T("<b>一笔交易的金额按它涉及的靶点数均分。</b>辉瑞 430 亿买 Seagen 被平摊到 HER2 / Nectin-4 / CD30 / TROP2 四个靶点上，但真正的价值大头是 Padcev（Nectin-4）。重资产交易的拆分一定失真。",
+         "<b>A deal's value is split evenly across its targets.</b> Pfizer's $43B for Seagen is spread over HER2 / Nectin-4 / CD30 / TROP2, though Padcev (Nectin-4) carried most of it. Multi-asset deals are necessarily distorted."),
+       T("<b>两边的分母不一样。</b>并购覆盖全行业，临床战绩只覆盖本库收录的读出。一个靶点「零次达到」可能是真的没打中，也可能只是本库还没收到它的读出。",
+         "<b>The two sides have different denominators.</b> Deals span the whole industry; readouts span only what this library records. \"Zero hits\" may mean no hit, or no readout here yet."),
+       T("<b>买入时点和读出时点不对齐。</b>2019 年买的东西，2026 年的读出未必是同一个分子。",
+         "<b>Purchase and readout dates do not line up.</b> What was bought in 2019 is not necessarily the molecule that read out in 2026.")].map(x => `<li>${x}</li>`).join("")
+    + `</ul></div>`;
+  $("mny-minn").addEventListener("input", e => { mnyMinN = +e.target.value; renderMoney(); });
+}
