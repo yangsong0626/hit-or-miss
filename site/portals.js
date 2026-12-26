@@ -64,17 +64,31 @@ function tgxFill(){
   const tas = taOrder(REG.all);
   $("tgx-ta").innerHTML = `<option value="">${T("全部领域", "All areas")}</option>` + tas.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
 }
+/* 判断筛选：和「靶点赛道」用同一套标签。每次渲染按当前全量行重建计数并保留选中项 ——
+   早期试验是异步加载的，加载完 TGX 会重建，计数必须跟着更新，不能只填一次。 */
+function tgxTagFill(){
+  const sel = $("tgx-tag"), keep = sel.value;
+  const tagC = {}; tgxRows().forEach(r => { if (r.ps.length) tagC[r.tag] = (tagC[r.tag] || 0) + 1; });
+  const html = `<option value="">${T("全部判断", "All verdicts")}</option>` +
+    Object.keys(LS_TAG).filter(k => tagC[k]).map(k => `<option value="${esc(k)}">${esc(k)}（${tagC[k]}）</option>`).join("") +
+    `<option value="_fail">${T("有失败信号", "Failure signal")}</option>`;
+  if (sel.innerHTML === html) return;
+  sel.innerHTML = html;
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+}
 function renderTgx(){
   if (!REG) return;
   if (tgCur) return;          // 当前在靶点详情页
   tgxFill();
   if (!EARLY) { $("tgx-meta").textContent = T("正在加载早期试验…", "Loading early-phase trials…"); loadEarly().then(() => { TGX = null; renderTgx(); }); return; }
-  const Q = makeQ($("tgx-q").value), ta = $("tgx-ta").value, fm = $("tgx-mod").value, ph = $("tgx-ph").value, sort = $("tgx-sort").value;
+  tgxTagFill();
+  const Q = makeQ($("tgx-q").value), ta = $("tgx-ta").value, fm = $("tgx-mod").value, ph = $("tgx-ph").value, sort = $("tgx-sort").value, tag = $("tgx-tag").value;
   setQHint("tgx-hint", Q);
   let rows = tgxRows().filter(r => (!ta || r.tas[ta]) && (!fm || r.mg[fm]) &&
+    (!tag || (tag === "_fail" ? r.fail : r.tag === tag)) &&
     (!ph || (ph === "3" ? r.maxPh >= 2.5 : ph === "2" ? r.maxPh >= 2 && r.maxPh < 2.5 : ph === "1" ? r.maxPh > 0 && r.maxPh < 2 : !r.ps.length)) &&
     qHit(Q, [r.g, ...(TGS.alias[r.g] || []), ...r.ps.map(p => p.co + " " + p.drug)], [r.g]));
-  const key = {prog:r => r.ps.length * 10 + (r.pre ? 5 : 0), co:r => r.nco, new:r => r.newN}[sort];
+  const key = {ev:r => (r.hit + r.miss + r.stop) * 1e4 + r.ps.length, prog:r => r.ps.length * 10 + (r.pre ? 5 : 0), co:r => r.nco, new:r => r.newN}[sort];
   const TX = taxIx(), byCls = sort === "cls";
   if (byCls) rows.sort((a, b) => (TX.order.has(a.g) ? TX.order.get(a.g) : 1e6) - (TX.order.has(b.g) ? TX.order.get(b.g) : 1e6) || a.g.localeCompare(b.g));
   else rows.sort(sort === "az" ? (a, b) => a.g.localeCompare(b.g) : (a, b) => key(b) - key(a) || a.g.localeCompare(b.g));
@@ -104,7 +118,7 @@ function tgxCard(r, fam){
   }
 }
 $("tgx-more").addEventListener("click", () => { tgxLimit += 60; renderTgx(); });
-["tgx-q","tgx-ta","tgx-mod","tgx-ph","tgx-sort"].forEach(id => $(id).addEventListener("input", () => { tgxLimit = 60; renderTgx(); }));
+["tgx-q","tgx-ta","tgx-mod","tgx-ph","tgx-sort","tgx-tag"].forEach(id => $(id).addEventListener("input", () => { tgxLimit = 60; renderTgx(); }));
 
 /* ---------------- 靶点详情页 ---------------- */
 function tgTerms(g){
