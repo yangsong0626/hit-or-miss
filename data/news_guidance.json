@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21",
+"generated": "2026-12-28",
 "items": [
 {
 "d": "",
@@ -218,6 +218,24 @@
 "nct": null,
 "ph": "3",
 "id": "g44aa8531c"
+},
+{
+"d": "2026-12-21",
+"u": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPOHd6SDFwRW9YS25vQzVCZFFNOTY4dmZPclY1amlGUXY2cVlud2xRVzA0Tm1mRG1UMktrdGRXZV9nUWFpZUdKbjFkdzJFUEY0Q0VBd05taGlzcGg3Y2Z4U0FmZm9uQWFIeXc2dmJ3V0xUcU5mQUI2ZkdmR0Z4R1Y4MTJXM3BVUTdRVjNnVHQ5MzRPRGpUQzYyNHBlcnNfZk1DQlA3aUJuS2w4dThYSnJCS3hBenZTNmFNSGdVVEJmb21MZnNINVVVdS1Sc0VUNjJROXViNkJKbTdJel9yWnBDS1NwRQ?oc=5",
+"s": "TradingView",
+"t": "Weekly Recap: Praxis relutrigine rejected by FDA and EMERALD results expected in Q1 2027",
+"lang": "en",
+"when": "2027 Q1",
+"start": "2027-01-01",
+"end": "2027-03-31",
+"snip": "Weekly Recap: Praxis relutrigine rejected by FDA and EMERALD results expected in Q1 2027",
+"drug": "Relutrigine",
+"co": "Praxis Precision Medicines",
+"tg": [],
+"ta": "神经 / 精神 / 疼痛",
+"nct": "NCT07010471",
+"ph": "",
+"id": "g4e7c4ab17"
 },
 {
 "d": "2026-11-19",

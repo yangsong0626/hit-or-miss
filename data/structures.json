@@ -2699,7 +2699,9 @@
 "smi": "CC(C)(C)NCC(C1=CC(=C(C=C1)O)CO)O",
 "ik": "NDAUXUAQIAJITI-UHFFFAOYSA-N",
 "mw": 239.3,
-"al": [],
+"al": [
+"airsupra"
+],
 "d": "2026-11-06"
 },
 "odevixibat": {
@@ -3834,7 +3836,8 @@
 "ik": "ZJVFLBOZORBYFE-UHFFFAOYSA-N",
 "mw": 230.3,
 "al": [
-"ibudilast"
+"ibudilast",
+"ibudilastmn166"
 ],
 "d": "2026-11-06"
 },
@@ -4071,8 +4074,10 @@
 "ik": "VOVIALXJUBGFJZ-KWVAZRHASA-N",
 "mw": 430.5,
 "al": [
+"airsupra",
 "cp006inhalationpowderhighdose19555275g",
 "cp006inhalationpowderlowdose19555138g",
+"symbicortpmdi",
 "symbicortturbuhaler"
 ],
 "d": "2026-11-06"
@@ -4473,7 +4478,8 @@
 "ik": "JLQQRYOWGCIMMZ-UHFFFAOYSA-N",
 "mw": 294.3,
 "al": [
-"ibi128"
+"ibi128",
+"lc350189"
 ],
 "d": "2026-11-06"
 },
@@ -8760,7 +8766,9 @@
 "smi": "C[C@@H]1CCN(CCN1C(=O)C2=C(C=CC(=C2)C)N3N=CC=N3)C4=NC5=C(O4)C=CC(=C5)Cl",
 "ik": "JYTNQNCOQXFQPK-MRXNPFEDSA-N",
 "mw": 450.9,
-"al": [],
+"al": [
+"mk4305"
+],
 "d": "2026-11-09"
 },
 "sirolimusfor": {
@@ -9602,6 +9610,7 @@
 "cp006inhalationpowderhighdose19555275g",
 "cp006inhalationpowderlowdose19555138g",
 "fosterorchf1535pmdi1006g",
+"symbicortpmdi",
 "symbicortturbuhaler"
 ],
 "d": "2026-11-18"
@@ -11805,6 +11814,7 @@
 "ik": "HKHCSWPSUSWGLI-CABCVRRESA-N",
 "mw": 209.3,
 "al": [
+"centanafadineqdxr",
 "centanafadinexr",
 "eb1020"
 ],
@@ -14043,7 +14053,11 @@
 "smi": "C[C@@H]1CC[C@H]2[C@H]([C@@H](O[C@H]3[C@@]24[C@H]1CC[C@](O3)(OO4)C)OC(=O)CCC(=O)O)C",
 "ik": "FIHJKUPKCHIPAT-AHIGJZGOSA-N",
 "mw": 384.4,
-"al": [],
+"al": [
+"artemisinin",
+"artesunicacid",
+"dihydroartemisinindha"
+],
 "d": "2026-11-18"
 },
 "fastingxtr003": {
@@ -25289,6 +25303,196 @@
 "ripasudilk321"
 ],
 "d": "2026-12-21"
+},
+"wj01024": {
+"n": "WJ01024",
+"miss": "2026-12-28",
+"syn": 1
+},
+"fostamatinib": {
+"n": "Fostamatinib",
+"cid": 11671467,
+"smi": "CC1(C(=O)N(C2=C(O1)C=CC(=N2)NC3=NC(=NC=C3F)NC4=CC(=C(C(=C4)OC)OC)OC)COP(=O)(O)O)C",
+"ik": "GKDRMWXFWHEQQT-UHFFFAOYSA-N",
+"mw": 580.5,
+"al": [
+"fostamatinibdisodium"
+],
+"d": "2026-12-28"
+},
+"antiviraldrugs": {
+"n": "antiviral drugs",
+"miss": "2026-12-28"
+},
+"edecesertib": {
+"n": "Edecesertib",
+"cid": 147817927,
+"smi": "C[C@H](C#N)NC1=CC(=NC=C1C(=O)NC[C@H](C(C)(C)O)F)C2=CC=C3N2N=CC(=C3)C#N",
+"ik": "HORBHQPSWJRDSV-ZUOKHONESA-N",
+"mw": 435.5,
+"al": [
+"gs5718"
+],
+"d": "2026-12-28"
+},
+"lenrispodun": {
+"n": "Lenrispodun",
+"cid": 42639643,
+"smi": "CN1C(=O)C2=C(N(N=C2N3C1=N[C@H]4[C@@H]3CCC4)CC5=CC=C(C=C5)C6=NC(=CC=C6)F)NC7=CC=CC=C7",
+"ik": "BBIPVJCGIASXJB-PKTZIBPZSA-N",
+"mw": 507.6,
+"al": [],
+"d": "2026-12-28"
+},
+"nmd670": {
+"n": "NMD670",
+"cid": 138684045,
+"smi": "C[C@@H](C(=O)O)OC1=C(C=C(C=C1)Br)C2=NOC=C2",
+"ik": "XKXLEZCOELWNMB-ZETCQYMHSA-N",
+"mw": 312.1,
+"al": [],
+"d": "2026-12-28"
+},
+"opa15406": {
+"n": "OPA-15406",
+"cid": 57855696,
+"smi": "CCOC1=CC=CC=C1C(=O)NCC2=COC(=N2)C3=CC(=C(C=C3)OC(F)F)OC(C)C",
+"ik": "VFBILHPIHUPBPZ-UHFFFAOYSA-N",
+"mw": 446.4,
+"al": [
+"difamilast"
+],
+"d": "2026-12-28"
+},
+"mannitol": {
+"n": "Mannitol",
+"cid": 6251,
+"smi": "C([C@H]([C@H]([C@@H]([C@@H](CO)O)O)O)O)O",
+"ik": "FBPFZTCFMRRESA-KVTDHHQDSA-N",
+"mw": 182.2,
+"al": [
+"aridol"
+],
+"d": "2026-12-28"
+},
+"salbutamol": {
+"n": "Salbutamol",
+"cid": 2083,
+"smi": "CC(C)(C)NCC(C1=CC(=C(C=C1)O)CO)O",
+"ik": "NDAUXUAQIAJITI-UHFFFAOYSA-N",
+"mw": 239.3,
+"al": [
+"sabumalinalbuterolventolinhfaproairhfaproventilhf"
+],
+"d": "2026-12-28"
+},
+"nanosomaldocetaxellipid": {
+"n": "Nanosomal Docetaxel Lipid",
+"miss": "2026-12-28"
+},
+"ym101": {
+"n": "YM-101",
+"miss": "2026-12-28",
+"syn": 1
+},
+"kt300": {
+"n": "KT-300",
+"miss": "2026-12-28",
+"syn": 1
+},
+"amg689": {
+"n": "AMG 689",
+"miss": "2026-12-28",
+"syn": 1
+},
+"l130": {
+"n": "L-130",
+"miss": "2026-12-28",
+"syn": 1
+},
+"levornidazole": {
+"n": "levornidazole",
+"cid": 6541429,
+"smi": "CC1=NC=C(N1C[C@@H](CCl)O)[N+](=O)[O-]",
+"ik": "IPWKIXLWTCNBKN-ZCFIWIBFSA-N",
+"mw": 219.6,
+"al": [],
+"d": "2026-12-28"
+},
+"nlabeledlevornidazoledisodium": {
+"n": "¹⁵N-labeled levornidazole disodium",
+"miss": "2026-12-28"
+},
+"levornidazoledisodi": {
+"n": "levornidazole disodi",
+"miss": "2026-12-28"
+},
+"norelgestromin": {
+"n": "Norelgestromin",
+"cid": 62930,
+"smi": "CC[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=NO)CC[C@H]34",
+"ik": "ISHXLNHNDMZNMC-XUDSTZEESA-N",
+"mw": 327.5,
+"al": [],
+"d": "2026-12-28"
+},
+"xulanetransdermalsystem": {
+"n": "Xulane® Transdermal System",
+"miss": "2026-12-28"
+},
+"lemborexant": {
+"n": "Lemborexant",
+"cid": 56944144,
+"smi": "CC1=NC(=NC=C1OC[C@]2(C[C@H]2C(=O)NC3=NC=C(C=C3)F)C4=CC(=CC=C4)F)C",
+"ik": "MUGXRYIUWFITCP-PGRDOPGGSA-N",
+"mw": 410.4,
+"al": [],
+"d": "2026-12-28"
+},
+"apg1252": {
+"n": "APG-1252",
+"cid": 76900653,
+"smi": "CC1=C(C(=C(N1C(C)C)C2=CC=C(C=C2)Cl)C3=CC(=CC(=C3)F)N4CCN(CC4)C5=CC=C(C=C5)NS(=O)(=O)C6=CC(=C(C=C6)N[C@H](CCN7CCC(CC7)C(=O)OCCCP(=O)(O)O)CSC8=CC=CC=C8)S(=O)(=O)C(F)(F)F)S(=O)(=O)C",
+"ik": "QIOCQCYXBYUYLH-YACUFSJGSA-N",
+"mw": 1281.9,
+"al": [],
+"d": "2026-12-28"
+},
+"placeb": {
+"n": "Placeb",
+"miss": "2026-12-28"
+},
+"px578": {
+"n": "PX578",
+"miss": "2026-12-28",
+"syn": 1
+},
+"bhb1893": {
+"n": "BHB-1893",
+"miss": "2026-12-28",
+"syn": 1
+},
+"scd101": {
+"n": "SCD-101",
+"miss": "2026-12-28",
+"syn": 1
+},
+"interimmaintenancevincristine": {
+"n": "Interim maintenance: Vincristine",
+"miss": "2026-12-28"
+},
+"interimmaintenancemethotrexate": {
+"n": "Interim maintenance: Methotrexate",
+"miss": "2026-12-28"
+},
+"ibudilast": {
+"n": "Ibudilast",
+"cid": 3671,
+"smi": "CC(C)C1=NN2C=CC=CC2=C1C(=O)C(C)C",
+"ik": "ZJVFLBOZORBYFE-UHFFFAOYSA-N",
+"mw": 230.3,
+"al": [],
+"d": "2026-12-28"
 }
 }
 }
