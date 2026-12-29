@@ -6188,7 +6188,9 @@
 "smi": "C[C@](C1=CC=C(C=C1)F)(C2=CN=C(N=C2)N3CCN(CC3)C4=NC=NN5C4=CC(=C5)C6=CN(N=C6)C)N",
 "ik": "DWYRIWUZIJHQKQ-SANMLTNESA-N",
 "mw": 498.6,
-"al": [],
+"al": [
+"blu285"
+],
 "d": "2026-11-09"
 },
 "silevertinib": {
@@ -25493,6 +25495,25 @@
 "mw": 230.3,
 "al": [],
 "d": "2026-12-28"
+},
+"kt590": {
+"n": "KT-590",
+"miss": "2026-12-29",
+"syn": 1
+},
+"ad122": {
+"n": "AD-122",
+"cid": 135889836,
+"smi": "CSC1=C[N+](=CC=C1)COC[N+]2=CC=C(C=C2)/C=N/O.[Cl-].[Cl-]",
+"ik": "DFHOFZCYJXUGPD-UHFFFAOYSA-M",
+"mw": 362.3,
+"al": [],
+"d": "2026-12-29"
+},
+"ad1221": {
+"n": "AD-1221",
+"miss": "2026-12-29",
+"syn": 1
 }
 }
 }

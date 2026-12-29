@@ -1,6 +1,56 @@
 {
-"generated": "2026-12-28",
+"generated": "2026-12-29",
 "items": [
+{
+"d": "2026-12-29",
+"t": "Beyond Gastric Cancer: Signet's SIGX1094, First Clinical Candidate from Its Organoid+AI Collaboration with XtalPi, Shows Early Ovarian Cancer Activity as Lung Cancer Combination Trial Gains Phase 2/3 Clearance",
+"s": "PR Newswire",
+"u": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxQT3ZCOW5zV3BQclBEYlQxZTZyY2w1YUpadmhpM2lYYmo5U1lfRXRmcjNSTWhPNjl0M2NRZDE3MG5ZSGl6UjEyMXdUVmQ3ZDRSLUw1U2w5VWFFUHladXdmTFEzbFdXa2tNbmRoZU9zanBJQ2JSU1I4dVdOTXZmcW9HSldBZFZuOHpwVUU2cnd1bFN5cHNoZVFQcmg1MlZoVUhKUEpvbC1qYWlJOXRiVEdielN1cFVrZjlQMENsc0pjYTYwVkdNNWE5RUEyaGd4aUJETlVyNVBTZWpRQVNNMEFBUDZDMExybXJQZUJqMVppb1I5dEpBUmhEYWFKcjNLaTVjUWJwWUNUeDN4a19tSF9Hc0NfVC1tUV9jdUZUdU5heUgtbXRjUUZmUDhMX1JzWmh0OWEtYWd1M0o4UjktNXlBRUl4dGtYbktTZmxtMlZvX1JaUGE0ZjZkNTl4QVNocTJPbzV3SklTbVh4QXUwN01fNjd6OFAtdw?oc=5",
+"lang": "en",
+"type": "候选药物",
+"drug": "SIGX1094",
+"co": "",
+"tg": [],
+"mod": "",
+"ta": "肿瘤",
+"tier": "pr",
+"id": "e72a7d36da"
+},
+{
+"d": "2026-12-29",
+"t": "Amgen and AstraZeneca advance new TSLP antibody into first-in-human asthma trial",
+"s": "AllSci",
+"u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSXluei1NWHdnNkFFWVI4WVlLS1RhY055c2ppXzljM3BzZ1RZNWY4RGJTZWVYQWxnNGthekxwUmhYUTNCWkg0MmFUVmtWQVl1THFnMUVjOVo3cUtmRjlpd0hJelNQN1ZRTlQzYk9vLVFqT2t1LVY3bVhXNVhyLUFPeDFrMC05ZEF3TDNEY1VabURzcFQtRkJzNjBR?oc=5",
+"lang": "en",
+"type": "首次人体",
+"drug": "",
+"co": "AstraZeneca",
+"tg": [
+"TSLP"
+],
+"mod": "",
+"ta": "免疫 / 炎症",
+"tier": "media",
+"id": "e070e86e9b"
+},
+{
+"d": "2026-12-29",
+"t": "对比卡度尼利单抗！泽璟生物PD-1/TIGIT双抗启动头对头III期临床",
+"s": "ByDrug",
+"u": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB3dFc5bHZxLTI5TnZKVXFybFVUM0Y4VzJlRjV4cE9HaWxCVHN3TzBWRkMtRklLTzFIdmJXNmVhb3RWUmxGOFZOcnZDeDJWODhvdjdLVTQ2X3M4RFpaOFIzX3JFREZKNVVISHM1aWk1STh5TVZHcWVmenJJLXN3UQ?oc=5",
+"lang": "zh",
+"type": "首次人体",
+"drug": "卡度尼利单抗 (Cadonilimab)",
+"co": "Zelgen",
+"tg": [
+"PD-1 / PD-L1",
+"CTLA-4"
+],
+"mod": "小分子",
+"ta": "肿瘤",
+"tier": "media",
+"id": "e183409108"
+},
 {
 "d": "2026-12-28",
 "t": "FDA clears IND for Glubio’s WIZ molecular glue degrader GLB-005",
@@ -216,6 +266,23 @@
 "ta": "肿瘤",
 "tier": "media",
 "id": "e1e47a246e"
+},
+{
+"d": "2026-12-22",
+"t": "和铂医药合作伙伴Solstice Oncology在普鲁苏拜单抗联合帕博利珠单抗用于微卫星稳定型结肠癌新辅助治疗的II 期试验中完成首例患者给药",
+"s": "美通社",
+"u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ySVdpM0NGRXlyUzBQSURuT2MyWkFMYmpDSVB6YTZJQlhtay1LSjliR1AydkNzenBzVEoxdHNKcGNSMkRzdXdNMW9YbTl0X0FhUnhXd0ZhSQ?oc=5",
+"lang": "zh",
+"type": "首例给药",
+"drug": "帕博利珠单抗 (Pembrolizumab)",
+"co": "Solstice Oncology",
+"tg": [
+"PD-1 / PD-L1"
+],
+"mod": "单抗",
+"ta": "肿瘤",
+"tier": "pr",
+"id": "e4e9c9ab3c"
 },
 {
 "d": "2026-12-21",

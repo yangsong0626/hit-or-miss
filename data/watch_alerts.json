@@ -1,7 +1,17 @@
 {
- "asof": "2026-12-28",
+ "asof": "2026-12-29",
  "source": "openFDA Drugs@FDA",
  "alerts": [
+  {
+   "co": "Mineralys Therapeutics",
+   "asset": "lorundrostat",
+   "inn": "lorundrostat",
+   "date": "2026-12-18",
+   "app": "NDA221027",
+   "sub": "ORIG1",
+   "brand": "LOHYPTO",
+   "kind": "fda"
+  },
   {
    "co": "Cytokinetics",
    "asset": "aficamten（Myqorzo）",
