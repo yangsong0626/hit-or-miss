@@ -21,14 +21,14 @@ import sys
 import unicodedata
 from urllib.parse import quote, urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from molecules import core_names as _core_names  # noqa: E402
+from molecules import core_names as _core_names, strip_dose  # noqa: E402
 from modality import BACKBONE as _BACKBONE  # noqa: E402
 from drug_aliases import INN_STEM, CODE_TOK, OUT as ALIASES  # noqa: E402
 
 DEFAULT_SITE = "https://hit-or-miss-cz5.pages.dev/"
 GEN_DIRS = ("target", "drug", "trial", "targets", "drugs", "trials", "failures", "codes", "en")
 CJK = re.compile(r"[㐀-鿿]")
-PL = re.compile(r"placebo|standard of care|best supportive|saline|vehicle|sham|usual care|observation|"
+PL = re.compile(r"placebo|^\s*0[.,]9\s*%|sodium chloride|\bb\.? ?braun\b|standard of care|best supportive|saline|vehicle|sham|usual care|observation|"
                 r"investigator'?s? choice|physician'?s? choice|treatment of physician|\bSOC\b|matching|dummy", re.I)
 NOT_DRUG = re.compile(r"^(chemotherapy|radiation|radiotherapy|surgery|blood|biopsy|questionnaire|control|placebo|standard|"
                       r"best|investigator|physician|no intervention|observation|usual|treatment|therapy|drug|study drug|"
@@ -62,7 +62,7 @@ def dkeys(name):
     s, out = str(name or ""), []
     main = re.split(r"[(（\[]", s)[0]
     if not CJK.search(main):
-        out.append(nk(main))
+        out.append(nk(strip_dose(main)))
     for p in re.findall(r"[(（]([^)）]+)[)）]", s):
         out += [k for k in (nk(z) for z in re.split(r"[,;/]", p)) if not JUNK_KEY.search(k)]
     return [k for k in dict.fromkeys(out) if len(k) >= 4]
@@ -75,7 +75,7 @@ INN = re.compile(r"^[a-z]{6,}$")
 # 括号里常见的剂量、分组、设计描述，不是药名，不能拿来把不同的药并成一组
 JUNK_KEY = re.compile(r"^\d|dose|^part[a-z]?$|^part[a-z]|blind|openlabel|regimen|^drug$|chemo|combination|monotherapy|"
                       r"^anti|^(low|high|mid|medium|full|split|double|single|selected|intermediate)|treatment|therapy|"
-                      r"^cohort|^arm|^group|^sequence|^placebo|^standard|^control|albuminbound|vaccine$|tracer|^with")
+                      r"^cohort|^arm|^group|^sequence|^placebo|^standard|^control|albuminbound|vaccine$|tracer|^with|^units?of")
 
 
 def main_name(n):
@@ -261,7 +261,7 @@ class Site:
                 return []
             union(ks)
             prim[ks[0]] += w
-            nm = main_name(n)
+            nm = strip_dose(main_name(n)) or main_name(n)
             if nm and not CJK.search(nm):
                 names[ks[0]][nm] += w
             return ks

@@ -41,12 +41,36 @@ def nk(s):
     return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
 
 
+# 干预名开头的剂量 / 浓度（「10mg QY201 tablet」「1.0mg/kg/day PRAX-562」「0.9% sodium chloride」「1 mg/mL」）。
+# 不去掉的话每个剂量都会变成一个单独的药物页。只认「数字 + 单位」，所以 177Lu-、5-FU、13-valent、9MW2821 不受影响。
+# 页面里 extras.js 的 stripDose 是同一套规则，改的时候两边一起改。
+DOSE_LEAD = re.compile(r"^\s*(?:[\d.,]+\s*(?:[-–~]\s*[\d.,]+\s*)?(?:%|mg|g|µg|μg|ug|mcg|ml|iu|ui|mmol|mbq|gbq|gy|grays?|doses?)(?![a-z])"
+                       r"(?:\s*(?:/|per)\s*(?:kg|day|d|ml|m2|dose|wk|week))*\s*(?:w/v\s+)?(?:(?:bid|qd|tid|qw|q\dw|of)\s+)?)+", re.I)
+FORM_TAIL = re.compile(r"(?:^|\s+)(?:for \d+\s*(?:weeks?|days?|months?)|(?:(?:oral|topical|nasal|ophthalmic|film-coated)\s+)?"
+                       r"(?:tablets?|capsules?|ointment|cream|gel|eye drops|spray|injection|lyophilisate|tabletten|tabletter|"
+                       r"solution(?:\s+for\s+(?:injection|infusion))?|concentrate\b.*))\s*\.?$", re.I)
+DOSE_STOP = re.compile(r"^(?:is|of|per|for|in|as|and|plus|with|soft|oral|dose|bid|qd|units?)\b", re.I)
+
+
+def strip_dose(main):
+    """去掉开头的剂量和随之而来的剂型 / 疗程后缀，剩下的才是药名；剩下的不像药名（空、以符号开头、是介词）就返回空串。
+    开头没有剂量的名字原样返回。"""
+    s = str(main or "")
+    m = DOSE_LEAD.match(s)
+    if not m:
+        return s
+    rest, prev = s[m.end():].strip(), None
+    while rest != prev:
+        prev, rest = rest, FORM_TAIL.sub("", rest).strip(" .,;")
+    return rest if re.match(r"[A-Za-z]", rest) and not DOSE_STOP.match(rest) else ""
+
+
 def dkeys(name):
     """和页面里 drugKeys 一致（括号里的剂量、分组之类不算）。"""
     s, out = str(name or ""), []
     main = re.split(r"[(（\[]", s)[0]
     if not CJK.search(main):
-        out.append(nk(main))
+        out.append(nk(strip_dose(main)))
     for p in re.findall(r"[(（]([^)）]+)[)）]", s):
         out += [nk(z) for z in re.split(r"[,;/]", p)]
     return [k for k in dict.fromkeys(out) if len(k) >= 4 and not re.match(r"^\d", k)]
