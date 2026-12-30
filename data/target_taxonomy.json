@@ -266,6 +266,7 @@
       "NMDA 受体",
       "GABA-A 受体",
       "P2X3",
+      "TRPV1 / TRPA1 / TRPM",
       "CFTR"
      ]
     }
@@ -1402,6 +1403,7 @@
      "Kv7 (KCNQ)",
      "SV2A",
      "P2X3",
+     "TRPV1 / TRPA1 / TRPM",
      "CGRP / CGRP 受体",
      "FAAH / MAGL",
      "CB1"
