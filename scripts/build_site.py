@@ -529,8 +529,8 @@ try:
     import build_rss as _rss
     _news = json.load(open(os.path.join(os.path.dirname(out), "news.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(os.path.dirname(out), "news.json")) else []
     _site = os.environ.get("SITE_URL") or "https://hit-or-miss-cz5.pages.dev/"
-    _n, _nt, _nc = _rss.build(_news, d.get("sets", {}), os.path.join(os.path.dirname(out), "rss"), _site)
-    print(f"rss · {_n} items · {_nt} target feeds · {_nc} company feeds", file=sys.stderr)
+    _n, _nt, _nc, _nd = _rss.build(_news, d.get("sets", {}), os.path.join(os.path.dirname(out), "rss"), _site)
+    print(f"rss · {_n} items · {_nt} target feeds · {_nc} company feeds · {_nd} drug feeds", file=sys.stderr)
 except Exception as _e:  # noqa: BLE001
     print(f"[warn] rss not rebuilt: {_e}", file=sys.stderr)
 
