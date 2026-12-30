@@ -422,8 +422,15 @@ table.dp-t{min-width:0;font-size:13px;margin:6px 0}
 .tg-row[aria-expanded="true"] .tg-name::after{content:" ▾"}
 .tg-score{font-family:var(--f-mono);font-size:13px;white-space:nowrap}
 .tg-score .h{color:var(--pos)}.tg-score .m{color:var(--ink)}.tg-score .e{color:var(--mix);font-weight:500}.tg-score i{color:var(--muted);font-style:normal;margin:0 3px}
-.tg-bar{grid-column:1/-1;display:flex;height:6px;gap:1px;border-radius:2px;overflow:hidden;background:var(--line)}
+.tg-bar{grid-column:1/-1;position:relative;display:flex;height:8px;gap:1px;border-radius:2px;overflow:hidden;background:var(--line)}
 .tg-bar i{display:block}.tg-bar .h{background:var(--pos)}.tg-bar .m{background:var(--ink)}.tg-bar .e{background:var(--mix)}
+/* 基线参考线：本库对照试验的整体命中率，条形越过它才算优于平均。
+   用 accent 蓝不用 --mix —— 后者是「平」段的颜色，会撞色；两侧留 surface 白边，保证在绿段和深色段上都看得见。 */
+.tg-bar .ref{position:absolute;top:0;bottom:0;width:4px;transform:translateX(-2px);pointer-events:none;
+  background:linear-gradient(to right,var(--surface) 0 1px,var(--accent) 1px 3px,var(--surface) 3px 4px)}
+.tg-base{margin:0 0 10px;font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding-left:9px;line-height:1.6}
+.tg-base b{font-family:var(--f-mono);color:var(--accent);font-size:15px}
+.tg-auto{font-size:11px;color:var(--muted);font-family:var(--f-mono)}
 .tg-row .sm{grid-column:1/-1;color:var(--muted);font-size:12px}
 .tg-items{list-style:none;margin:0 0 8px;padding:0 0 0 4px}
 .tg-items li{font-size:13.5px;padding:3px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px}
@@ -966,7 +973,8 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-si
   <div id="panel-tg" class="panel" hidden>
     <section class="block">
       <div class="block-head"><h2>靶点红黑榜</h2><span class="regmeta" id="tg-meta"></span></div>
-      <p class="sub">把近期读出按受试药物的靶点汇总：达到主要终点记红，未达到或因疗效终止记黑，部分达到记平。只统计本站收录的精选读出和有人工分析的 III 期试验，反映的是近半年的读出成绩，不是靶点的历史总评；样本少的靶点一两项结果就会改变排名。点靶点展开，点试验进入详情。</p>
+      <p class="sub">把已登记结果的读出按受试药物的靶点汇总：达到主要终点记红，未达到或因疗效终止记黑，部分达到记平。精选读出和人工分析之外，药名能对上靶点词典的注册库试验也计入，所以覆盖面远大于人工标注的部分。单臂和描述性试验不进分母。样本少的靶点一两项结果就会改变排名。点靶点展开，点试验进入详情。</p>
+      <p class="tg-base" id="tg-base" hidden></p>
       <div class="filters">
         <input id="tg-q" type="search" placeholder="搜靶点、药名、公司…" aria-label="搜靶点">
         <select id="tg-ta" aria-label="治疗领域"></select>
@@ -1038,7 +1046,7 @@ const LENS = {
   bd:{name:"BD / 投资视角", note:"从交易出发：近年的并购案例按买家、领域、阶段可视化，再看还没被买走的资产和被搁置的项目。精选解读显示竞争与价值层面的点评。"},
   md:{name:"临床医生视角", note:"从治疗领域出发：按适应症并排比较各试验的主要终点数据和即将读出的试验。精选解读显示临床层面的点评。"}
 };
-const ROLE_TABS = {rd:["tgx","nw","wl","cal","ls","tg","mo","cur","reg"], md:["tax","nw","wl","cal","cur","tl","reg"], bd:["ma","nw","wl","cal","deal","co","sh","ov","tl","reg"]};
+const ROLE_TABS = {rd:["tg","tgx","nw","wl","cal","ls","mo","cur","reg"], md:["tg","tax","nw","wl","cal","cur","tl","reg"], bd:["tg","ma","nw","wl","cal","deal","co","sh","ov","tl","reg"]};
 
 /* 精选读出、同类联动、日历都来自 data/curated.json（构建时内嵌） */
 const EMB = (() => { try { return JSON.parse(document.getElementById("trials-data")?.textContent || "null"); } catch(e) { return null; } })();
@@ -1629,25 +1637,43 @@ function targetRows(){
   D.forEach(d => { if (!d.tgt || d.out === "mix" && false) return; const res = d.out==="pos"?"hit":d.out==="neg"?"miss":"even"; add(d.tgt, {res, kind:"c", id:d.id, name:`${d.drug} ${d.trial}`, who:d.sponsor, date:d.date, ta:d.ta, nct:d.nct}); });
   const seenNct = new Set(D.map(d => d.nct).filter(Boolean));
   (REG?.all||[]).forEach(t => {
-    if (!t.tgt || seenNct.has(t.nct)) return; seenNct.add(t.nct);
+    if (seenNct.has(t.nct)) return;
+    // 人工标注的靶点优先；没有就用药名词典自动对出来的 t.tg（可能多个）
+    const tgts = t.tgt ? [t.tgt] : (t.tg || []);
+    if (!tgts.length) return; seenNct.add(t.nct);
     let res = t.tgt_out==="neg" ? "miss" : {"达到":"hit","未达到":"miss","部分达到":"even"}[t.as?.verdict];
     if (!res) return;
-    add(t.tgt, {res, kind:"t", id:t.nct, name:t.acronym || (t.interventions||[])[0] || t.title, who:t.group, date:t.results||t.updated||"", ta:t.ta});
+    const rec = {res, kind:"t", id:t.nct, name:t.acronym || (t.interventions||[])[0] || t.title, who:t.group, date:t.results||t.updated||"", ta:t.ta, auto:!t.tgt};
+    tgts.forEach(g => add(g, rec));
   });
   return [...out.values()];
+}
+/* 本库对照试验的整体命中率：有判定（达到 / 未达到 / 部分达到）的读出里达到的比例。
+   单臂和描述性试验没有登记统计检验，不进分母。这条基线是读每一行战绩的尺子。 */
+function baseRate(){
+  let hit = 0, n = 0;
+  const bump = v => { if (v === "达到") { hit++; n++; } else if (v === "未达到" || v === "部分达到") n++; };
+  (REG?.sets?.results || []).forEach(t => bump(t.as?.verdict));
+  return n ? {rate: hit / n, hit, n} : null;
 }
 function renderTargets(){
   const Q = makeQ($("tg-q").value), ta = $("tg-ta").value, min = +$("tg-min").value;
   setQHint("tg-hint", Q);
   let rows = targetRows().filter(r => (r.hit + r.miss + r.even) >= min && (!ta || r.tas.has(ta)) &&
     qHit(Q, [r.tgt, ...r.items.map(i => i.name + " " + i.who)]));
-  $("tg-meta").textContent = `${rows.length} 个靶点 · ${rows.reduce((s,r) => s + r.items.length, 0)} 项读出`;
+  const uniq = new Set(); rows.forEach(r => r.items.forEach(i => uniq.add(i.kind + i.id)));
+  $("tg-meta").textContent = `${rows.length} 个靶点 · ${uniq.size} 项读出`;
+  const B = baseRate(), bp = B ? (B.rate * 100).toFixed(0) : null;
+  const bEl = $("tg-base"); bEl.hidden = !B;
+  if (B) bEl.innerHTML = T(
+    `本库有对照、有统计检验的读出命中率是 <b>${bp}%</b>（${B.hit} / ${B.n}）。每一行条形上那条竖线就是它 —— <strong>越过它，这个靶点才算比随机挑一个好。</strong>`,
+    `Across this site's controlled readouts with a statistical test, <b>${bp}%</b> met the primary endpoint (${B.hit} / ${B.n}). The tick on every bar is that baseline — <strong>a target only beats picking at random if its bar clears it.</strong>`);
   const li = r => { const n = r.hit + r.miss + r.even, open = tgOpen.has(r.tgt);
     return `<li class="tg-item"><button class="tg-row" data-tg="${esc(r.tgt)}" aria-expanded="${open}"><span class="tg-name">${esc(r.tgt)}</span>
       <span class="tg-score"><b class="h">${r.hit}</b><i>:</i><b class="m">${r.miss}</b>${r.even?`<i>·</i><b class="e">平 ${r.even}</b>`:""}</span>
-      <span class="tg-bar">${r.hit?`<i class="h" style="flex:${r.hit}"></i>`:""}${r.even?`<i class="e" style="flex:${r.even}"></i>`:""}${r.miss?`<i class="m" style="flex:${r.miss}"></i>`:""}</span>
+      <span class="tg-bar" title="${T(`命中率 ${(r.hit/n*100).toFixed(0)}%，基线 ${bp??"—"}%`, `Hit rate ${(r.hit/n*100).toFixed(0)}%, baseline ${bp??"—"}%`)}">${r.hit?`<i class="h" style="flex:${r.hit}"></i>`:""}${r.even?`<i class="e" style="flex:${r.even}"></i>`:""}${r.miss?`<i class="m" style="flex:${r.miss}"></i>`:""}${B?`<i class="ref" style="left:${(B.rate*100).toFixed(1)}%"></i>`:""}</span>
       <span class="sm">${[...r.tas].join("、")}</span></button>
-      ${open?`<ul class="tg-items">${r.items.sort((a,b) => String(b.date).localeCompare(String(a.date))).map(i => `<li><span class="tg-dot ${i.res}"></span><button class="tbtn" data-${i.kind==="c"?"oc":"ot"}="${esc(i.id)}">${esc(i.name)}</button><span class="sm"> · ${esc(i.who)}</span></li>`).join("")}</ul>`:""}</li>`; };
+      ${open?`<ul class="tg-items">${r.items.sort((a,b) => String(b.date).localeCompare(String(a.date))).map(i => `<li><span class="tg-dot ${i.res}"></span><button class="tbtn" data-${i.kind==="c"?"oc":"ot"}="${esc(i.id)}">${esc(i.name)}</button><span class="sm"> · ${esc(i.who)}</span>${i.auto?` <span class="tg-auto" title="${T("靶点由药名词典自动对出，非人工标注","Target resolved automatically from the drug-name dictionary, not hand-labelled")}">${T("自动","auto")}</span>`:""}</li>`).join("")}</ul>`:""}</li>`; };
   const red = rows.filter(r => r.hit > r.miss).sort((a,b) => (b.hit-b.miss)-(a.hit-a.miss) || b.hit-a.hit);
   const black = rows.filter(r => r.miss > r.hit).sort((a,b) => (b.miss-b.hit)-(a.miss-a.hit) || b.miss-a.miss);
   const even = rows.filter(r => r.miss === r.hit).sort((a,b) => (b.hit+b.miss+b.even)-(a.hit+a.miss+a.even));

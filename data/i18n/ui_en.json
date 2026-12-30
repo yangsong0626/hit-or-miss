@@ -237,7 +237,7 @@
 "健康受试者": "Healthy volunteers",
 "有人工分析": "Has written analysis",
 "分析": "Analysis",
-"把近期读出按受试药物的靶点汇总：达到主要终点记红，未达到或因疗效终止记黑，部分达到记平。只统计本站收录的精选读出和有人工分析的 III 期试验，反映的是近半年的读出成绩，不是靶点的历史总评；样本少的靶点一两项结果就会改变排名。点靶点展开，点试验进入详情。": "Recent readouts summed by the investigational drug's target: met primary endpoint counts as a win, missed or stopped for efficacy as a loss, partly met as a draw. Only curated readouts and phase 3 trials with written analysis are counted, so this reflects the last six months, not a target's all-time record; one or two results can reorder targets with few readouts. Click a target to expand, a trial for details.",
+"把已登记结果的读出按受试药物的靶点汇总：达到主要终点记红，未达到或因疗效终止记黑，部分达到记平。精选读出和人工分析之外，药名能对上靶点词典的注册库试验也计入，所以覆盖面远大于人工标注的部分。单臂和描述性试验不进分母。样本少的靶点一两项结果就会改变排名。点靶点展开，点试验进入详情。": "Readouts with posted results, summed by the investigational drug's target: met primary endpoint counts as a win, missed or stopped for efficacy as a loss, partly met as a draw. Beyond curated readouts and hand-written analyses, registry trials whose drug name resolves against the target dictionary are counted too, so coverage is far wider than the hand-labelled part. Single-arm and descriptive trials are not in the denominator. One or two results can reorder a target with few readouts. Click a target to expand, a trial for details.",
 "搜靶点、药名、公司…": "Search target, drug, company…",
 "全部靶点": "All targets",
 "最少读出数": "Minimum readouts",
